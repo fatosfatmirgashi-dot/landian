@@ -1,7 +1,9 @@
 package eu.reluxgroup.landian.service.contacts
 
 import android.content.Context
+import android.provider.ContactsContract
 import androidx.hilt.work.HiltWorker
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -18,7 +20,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * WorkManager CoroutineWorker mirroring Personal contacts into Work's local "Landian" account
- * completely off the Main Thread (supports immediate debounced ContentObserver triggers and periodic fallback).
+ * completely off the Main Thread (supports debounced ContentObserver triggers, system JobScheduler
+ * ContentUri triggers that survive process restarts/reboots, and periodic fallback).
  */
 @HiltWorker
 class ContactsSyncWorker @AssistedInject constructor(
@@ -32,11 +35,15 @@ class ContactsSyncWorker @AssistedInject constructor(
         val cfg = prefs.current()
         if (cfg.contactSyncMode == ContactSyncMode.OFF) return Result.success()
         val summary = bridgeClient.syncPersonalContactsToWork(cfg.contactSyncAllowedLabels.toList())
+        if (cfg.contactSyncMode == ContactSyncMode.AUTO) {
+            scheduleContentUriTrigger(applicationContext)
+        }
         return if (summary.error.isBlank()) Result.success() else Result.retry()
     }
 
     companion object {
         private const val UNIQUE_ONESHOT = "landian_contacts_sync_once"
+        private const val UNIQUE_CONTENT_TRIGGER = "landian_contacts_sync_uri_trigger"
         private const val UNIQUE_PERIODIC = "landian_contacts_sync_periodic"
 
         fun enqueueDebounced(context: Context, delaySeconds: Long = 4L) {
@@ -48,6 +55,29 @@ class ContactsSyncWorker @AssistedInject constructor(
                 ExistingWorkPolicy.REPLACE,
                 req,
             )
+        }
+
+        /**
+         * Registers a JobScheduler-backed ContentUri trigger so Android wakes ContactsSyncWorker
+         * when Personal contacts change even if LandianSyncService is stopped.
+         */
+        fun scheduleContentUriTrigger(context: Context) {
+            runCatching {
+                val constraints = Constraints.Builder()
+                    .addContentUriTrigger(ContactsContract.Contacts.CONTENT_URI, true)
+                    .addContentUriTrigger(ContactsContract.RawContacts.CONTENT_URI, true)
+                    .setTriggerContentUpdateDelay(3, TimeUnit.SECONDS)
+                    .setTriggerContentMaxDelay(15, TimeUnit.SECONDS)
+                    .build()
+                val req = OneTimeWorkRequestBuilder<ContactsSyncWorker>()
+                    .setConstraints(constraints)
+                    .build()
+                WorkManager.getInstance(context).enqueueUniqueWork(
+                    UNIQUE_CONTENT_TRIGGER,
+                    ExistingWorkPolicy.REPLACE,
+                    req,
+                )
+            }
         }
 
         fun schedulePeriodic(context: Context) {
@@ -62,6 +92,7 @@ class ContactsSyncWorker @AssistedInject constructor(
         fun cancel(context: Context) {
             val wm = WorkManager.getInstance(context)
             wm.cancelUniqueWork(UNIQUE_ONESHOT)
+            wm.cancelUniqueWork(UNIQUE_CONTENT_TRIGGER)
             wm.cancelUniqueWork(UNIQUE_PERIODIC)
         }
     }

@@ -24,8 +24,8 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class eu.reluxgroup.landian.core.data.**$$serializer { *; }
--keepclassmembers class eu.reluxgroup.landian.core.data.** {
+-keep,includedescriptorclasses class eu.reluxgroup.landian.**$$serializer { *; }
+-keepclassmembers class eu.reluxgroup.landian.core.** {
     *** Companion;
 }
 

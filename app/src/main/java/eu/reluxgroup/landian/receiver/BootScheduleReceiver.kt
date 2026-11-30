@@ -61,6 +61,12 @@ class BootScheduleReceiver : BroadcastReceiver() {
                 if (snapshot.workSchedule.enabled) {
                     WorkScheduleWorker.schedulePeriodic(appContext)
                 }
+                if (!policyManager.isProfileOwner() &&
+                    snapshot.contactSyncMode == eu.reluxgroup.landian.core.policy.ContactSyncMode.AUTO
+                ) {
+                    eu.reluxgroup.landian.service.contacts.ContactsSyncWorker.schedulePeriodic(appContext)
+                    eu.reluxgroup.landian.service.contacts.ContactsSyncWorker.scheduleContentUriTrigger(appContext)
+                }
                 val needsSyncService = snapshot.syncLandianFolderEnabled ||
                     snapshot.mirrorScreenshots != MirrorDirection.OFF ||
                     snapshot.mirrorCamera != MirrorDirection.OFF ||

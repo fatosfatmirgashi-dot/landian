@@ -370,6 +370,7 @@ class LandianSyncService : Service() {
                 )
                 contactsObserverRegistered = true
                 ContactsSyncWorker.schedulePeriodic(applicationContext)
+                ContactsSyncWorker.scheduleContentUriTrigger(applicationContext)
             }
         } else if (!enabled && contactsObserverRegistered) {
             runCatching { contentResolver.unregisterContentObserver(contactsObserver) }

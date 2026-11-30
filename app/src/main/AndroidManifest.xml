@@ -128,7 +128,7 @@
             android:name=".ui.CrossProfileProxyActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="eu.reluxgroup.landian.action.FINALIZE_PROVISION" />
@@ -293,8 +293,7 @@
         <!-- Local Contacts SyncAdapter binding "Landian" account to com.android.contacts -->
         <service
             android:name=".service.contacts.LandianContactsSyncService"
-            android:exported="true"
-            android:process=":sync">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.content.SyncAdapter" />
             </intent-filter>

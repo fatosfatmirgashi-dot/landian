@@ -6,6 +6,7 @@ import android.accounts.AccountManager
 import android.app.admin.DevicePolicyManager
 import android.content.ContentProviderOperation
 import android.content.ContentResolver
+import android.content.ContentValues
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -29,9 +30,9 @@ data class ContactSyncSummary(
 )
 
 /**
- * Runs inside the Work profile: ensures the local "Landian" account exists, computes the exact
- * insert/update/delete mirror diff in Rust (`computeContactsDiff`), and writes changes into
- * Work's ContactsContract so WhatsApp/Phone in Work show Personal contact names automatically.
+ * Runs inside the Work profile: ensures the local "Landian" account exists and is visible in
+ * Contacts & WhatsApp (`UNGROUPED_VISIBLE = 1`), computes the exact insert/update/delete mirror
+ * diff in Rust (`computeContactsDiff`), and writes changes atomically via SyncAdapter URIs.
  */
 object WorkContactsWriter {
 
@@ -41,6 +42,8 @@ object WorkContactsWriter {
 
     private fun syncAdapterUri(uri: Uri): Uri = uri.buildUpon()
         .appendQueryParameter(ContactsContract.CALLER_IS_SYNCADAPTER, "true")
+        .appendQueryParameter(ContactsContract.RawContacts.ACCOUNT_NAME, ACCOUNT_NAME)
+        .appendQueryParameter(ContactsContract.RawContacts.ACCOUNT_TYPE, ACCOUNT_TYPE)
         .build()
 
     fun ensurePermissionsAndAccount(context: Context): Boolean {
@@ -81,6 +84,20 @@ object WorkContactsWriter {
                 LocalCrashLogger.recordException(context, "WorkContactsWriter.addAccount", err)
             }
         }
+
+        // Ensure contacts under the local "Landian" account are visible in Contacts & WhatsApp!
+        runCatching {
+            val values = ContentValues().apply {
+                put(ContactsContract.Settings.ACCOUNT_NAME, ACCOUNT_NAME)
+                put(ContactsContract.Settings.ACCOUNT_TYPE, ACCOUNT_TYPE)
+                put(ContactsContract.Settings.UNGROUPED_VISIBLE, 1)
+                put(ContactsContract.Settings.SHOULD_SYNC, 1)
+            }
+            context.contentResolver.insert(syncAdapterUri(ContactsContract.Settings.CONTENT_URI), values)
+        }.onFailure { err ->
+            LocalCrashLogger.recordWarning(context, "WorkContactsWriter.settings", err.message ?: "Settings update skipped")
+        }
+
         return true
     }
 
@@ -94,15 +111,16 @@ object WorkContactsWriter {
         }
 
         val cr = context.contentResolver
-        // 1) Read existing RawContacts under our local "Landian" account (SYNC1=stable_id, SYNC2=content_hash)
         val existingRawIdByStableId = linkedMapOf<String, Long>()
+        val duplicateRawIdsToCleanup = mutableListOf<Long>()
         val existingRecords = mutableListOf<ContactRecord>()
 
         runCatching {
             cr.query(
-                ContactsContract.RawContacts.CONTENT_URI,
+                syncAdapterUri(ContactsContract.RawContacts.CONTENT_URI),
                 arrayOf(
                     ContactsContract.RawContacts._ID,
+                    ContactsContract.RawContacts.SOURCE_ID,
                     ContactsContract.RawContacts.SYNC1,
                     ContactsContract.RawContacts.SYNC2,
                 ),
@@ -111,42 +129,40 @@ object WorkContactsWriter {
                 null,
             )?.use { c ->
                 val idIdx = c.getColumnIndex(ContactsContract.RawContacts._ID)
+                val srcIdx = c.getColumnIndex(ContactsContract.RawContacts.SOURCE_ID)
                 val s1Idx = c.getColumnIndex(ContactsContract.RawContacts.SYNC1)
                 val s2Idx = c.getColumnIndex(ContactsContract.RawContacts.SYNC2)
                 while (c.moveToNext()) {
                     val rawId = c.getLong(idIdx)
-                    val stableId = c.getString(s1Idx).orEmpty()
+                    val stableId = c.getString(s1Idx)?.takeIf { it.isNotBlank() }
+                        ?: c.getString(srcIdx).orEmpty()
                     val hash = c.getString(s2Idx).orEmpty()
                     if (stableId.isNotBlank()) {
-                        existingRawIdByStableId[stableId] = rawId
-                        existingRecords.add(
-                            ContactRecord(
-                                stableId = stableId,
-                                sourceKey = stableId,
-                                displayName = "",
-                                givenName = "",
-                                familyName = "",
-                                organization = "",
-                                phones = emptyList(),
-                                emails = emptyList(),
-                                labels = emptyList(),
-                                notes = "",
-                                contentHash = hash,
-                            ),
-                        )
+                        if (existingRawIdByStableId.containsKey(stableId)) {
+                            duplicateRawIdsToCleanup.add(rawId)
+                        } else {
+                            existingRawIdByStableId[stableId] = rawId
+                            existingRecords.add(
+                                ContactRecord(
+                                    stableId = stableId,
+                                    sourceKey = stableId,
+                                    displayName = "",
+                                    givenName = "",
+                                    familyName = "",
+                                    organization = "",
+                                    phones = emptyList(),
+                                    emails = emptyList(),
+                                    labels = emptyList(),
+                                    notes = "",
+                                    contentHash = hash,
+                                ),
+                            )
+                        }
                     }
                 }
             }
         }
 
-        // Wait: Rust's `computeContactsDiff` recomputes `content_hash` when given empty fields!
-        // So let's compare by `stableId` + preserved stored `SYNC2` hash OR pass real fields.
-        // Wait — let's check! In `core/src/contacts_sync.rs`, `canonicalize_contact` overwrites `content_hash`!
-        // Let's compare cleanly: first let Rust filter `personalContacts` by `allowedLabels` & compute canonical hashes,
-        // and pass a Rust helper or check stored SYNC2! Wait: even cleaner — let's use Rust's `computeContactsDiff`
-        // AND keep `content_hash` preserved if `existing` already carries a pre-computed hash, OR read full existing fields!
-        // Actually reading full existing fields from `ContactsContract.Data` for `ACCOUNT_TYPE=Landian` is tiny (~2ms)
-        // AND guarantees self-healing if a contact was manually edited inside Work! Let's check existing hashes accurately:
         val storedHashByStableId = existingRecords.associate { it.stableId to it.contentHash }
         val rustDiff = computeContactsDiff(
             personalContacts = personalContacts,
@@ -154,7 +170,6 @@ object WorkContactsWriter {
             allowedLabels = allowedLabels,
         )
 
-        // Reconcile unchanged vs updated using the stored SYNC2 content_hash
         val toInsert = rustDiff.toInsert
         val toUpdate = mutableListOf<ContactRecord>()
         var unchanged = rustDiff.unchangedCount.toInt()
@@ -181,6 +196,7 @@ object WorkContactsWriter {
                             .withValue(ContactsContract.RawContacts.SOURCE_ID, contact.stableId)
                             .withValue(ContactsContract.RawContacts.SYNC1, contact.stableId)
                             .withValue(ContactsContract.RawContacts.SYNC2, contact.contentHash)
+                            .withValue(ContactsContract.RawContacts.DIRTY, 0)
                             .build(),
                     )
                     appendContactDataOps(ops, contact, rawContactBackRef = rawIdx, rawContactId = null)
@@ -203,7 +219,10 @@ object WorkContactsWriter {
                     ops.add(
                         ContentProviderOperation.newUpdate(syncAdapterUri(ContactsContract.RawContacts.CONTENT_URI))
                             .withSelection("${ContactsContract.RawContacts._ID} = ?", arrayOf(rawId.toString()))
+                            .withValue(ContactsContract.RawContacts.SOURCE_ID, contact.stableId)
+                            .withValue(ContactsContract.RawContacts.SYNC1, contact.stableId)
                             .withValue(ContactsContract.RawContacts.SYNC2, contact.contentHash)
+                            .withValue(ContactsContract.RawContacts.DIRTY, 0)
                             .build(),
                     )
                     appendContactDataOps(ops, contact, rawContactBackRef = null, rawContactId = rawId)
@@ -213,11 +232,14 @@ object WorkContactsWriter {
                 }
             }
 
-            // Apply deletions in batches
-            toDelete.chunked(BATCH_SIZE).forEach { chunk ->
+            // Apply hard deletions via CALLER_IS_SYNCADAPTER=true (including any duplicate raw rows)
+            val allRawIdsToDelete = buildList {
+                toDelete.mapNotNullTo(this) { existingRawIdByStableId[it] }
+                addAll(duplicateRawIdsToCleanup)
+            }
+            allRawIdsToDelete.chunked(BATCH_SIZE).forEach { chunk ->
                 val ops = ArrayList<ContentProviderOperation>()
-                for (stableId in chunk) {
-                    val rawId = existingRawIdByStableId[stableId] ?: continue
+                for (rawId in chunk) {
                     ops.add(
                         ContentProviderOperation.newDelete(syncAdapterUri(ContactsContract.RawContacts.CONTENT_URI))
                             .withSelection("${ContactsContract.RawContacts._ID} = ?", arrayOf(rawId.toString()))
@@ -228,6 +250,21 @@ object WorkContactsWriter {
                     cr.applyBatch(ContactsContract.AUTHORITY, ops)
                 }
             }
+
+            // Notify ContactsProvider observers (WhatsApp, Phone, Google Contacts) immediately
+            if (toInsert.isNotEmpty() || toUpdate.isNotEmpty() || allRawIdsToDelete.isNotEmpty()) {
+                runCatching {
+                    cr.notifyChange(ContactsContract.Contacts.CONTENT_URI, null)
+                    cr.notifyChange(ContactsContract.RawContacts.CONTENT_URI, null)
+                    cr.notifyChange(ContactsContract.Data.CONTENT_URI, null)
+                }
+            }
+
+            LocalCrashLogger.recordInfo(
+                context,
+                "WorkContactsWriter",
+                "Synced contacts into Work Landian account: +${toInsert.size} ~${toUpdate.size} -${toDelete.size} =$unchanged",
+            )
 
             ContactSyncSummary(
                 inserted = toInsert.size,
@@ -258,17 +295,21 @@ object WorkContactsWriter {
         }
 
         if (contact.displayName.isNotBlank() || contact.givenName.isNotBlank() || contact.familyName.isNotBlank()) {
-            ops.add(
-                builder()
-                    .withValue(
-                        ContactsContract.Data.MIMETYPE,
-                        ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE,
-                    )
-                    .withValue(ContactsContract.CommonDataKinds.StructuredName.DISPLAY_NAME, contact.displayName)
-                    .withValue(ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME, contact.givenName)
-                    .withValue(ContactsContract.CommonDataKinds.StructuredName.FAMILY_NAME, contact.familyName)
-                    .build(),
-            )
+            val nameOp = builder()
+                .withValue(
+                    ContactsContract.Data.MIMETYPE,
+                    ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE,
+                )
+            if (contact.displayName.isNotBlank()) {
+                nameOp.withValue(ContactsContract.CommonDataKinds.StructuredName.DISPLAY_NAME, contact.displayName)
+            }
+            if (contact.givenName.isNotBlank()) {
+                nameOp.withValue(ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME, contact.givenName)
+            }
+            if (contact.familyName.isNotBlank()) {
+                nameOp.withValue(ContactsContract.CommonDataKinds.StructuredName.FAMILY_NAME, contact.familyName)
+            }
+            ops.add(nameOp.build())
         }
 
         for (phone in contact.phones) {
@@ -278,17 +319,19 @@ object WorkContactsWriter {
                 "MAIN" -> ContactsContract.CommonDataKinds.Phone.TYPE_MAIN
                 else -> ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE
             }
-            ops.add(
-                builder()
-                    .withValue(
-                        ContactsContract.Data.MIMETYPE,
-                        ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
-                    )
-                    .withValue(ContactsContract.CommonDataKinds.Phone.NUMBER, phone.number)
-                    .withValue(ContactsContract.CommonDataKinds.Phone.NORMALIZED_NUMBER, phone.normalized)
-                    .withValue(ContactsContract.CommonDataKinds.Phone.TYPE, typeInt)
-                    .build(),
-            )
+            val phoneOp = builder()
+                .withValue(
+                    ContactsContract.Data.MIMETYPE,
+                    ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
+                )
+                .withValue(ContactsContract.CommonDataKinds.Phone.NUMBER, phone.number)
+                .withValue(ContactsContract.CommonDataKinds.Phone.TYPE, typeInt)
+            // Only supply NORMALIZED_NUMBER for strict E.164 (+...) values so local numbers
+            // (e.g. 0170...) receive Android's SIM-country E.164 normalization for WhatsApp.
+            if (phone.normalized.startsWith("+")) {
+                phoneOp.withValue(ContactsContract.CommonDataKinds.Phone.NORMALIZED_NUMBER, phone.normalized)
+            }
+            ops.add(phoneOp.build())
         }
 
         for (email in contact.emails) {

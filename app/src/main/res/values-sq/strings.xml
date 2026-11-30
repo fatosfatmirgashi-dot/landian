@@ -245,4 +245,7 @@
     <string name="home_pill_clipboard">Kujtesa</string>
     <string name="home_pill_contacts">Kontaktet</string>
     <string name="home_pill_sealed_telemetry">0/8 filtra · Të gjitha kanalet e mbyllura</string>
+    <string name="contacts_ipc_not_paired">Çelësi IPC nuk është çiftuar ende – konfirmo një herë te Cilësimet → Ri-çifto çelësin IPC.</string>
+    <string name="contacts_work_service_unavailable">Shërbimi i profilit të punës i paarritshëm – verifiko që profili i punës është aktiv dhe IPC është çiftuar.</string>
+    <string name="contacts_found_count">%1$d kontakte</string>
 </resources>

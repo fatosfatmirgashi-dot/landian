@@ -245,4 +245,7 @@
     <string name="home_pill_clipboard">Clipboard</string>
     <string name="home_pill_contacts">Contacts</string>
     <string name="home_pill_sealed_telemetry">0/8 filters · All channels locked</string>
+    <string name="contacts_ipc_not_paired">IPC key not paired yet — please confirm once under Settings → Re-pair IPC Key.</string>
+    <string name="contacts_work_service_unavailable">Work profile service unreachable — verify Work profile is active (unpaused) and IPC is paired.</string>
+    <string name="contacts_found_count">%1$d contacts</string>
 </resources>

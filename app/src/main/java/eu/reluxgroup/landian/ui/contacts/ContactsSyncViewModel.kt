@@ -28,6 +28,8 @@ import javax.inject.Inject
 data class ContactsSyncUiState(
     val settings: LandianSettingsSnapshot = LandianSettingsSnapshot(),
     val hasReadContactsPermission: Boolean = false,
+    val isIpcPaired: Boolean = false,
+    val personalContactCount: Int = 0,
     val availableLabels: List<String> = emptyList(),
     val isSyncing: Boolean = false,
     val lastSummary: ContactSyncSummary? = null,
@@ -41,6 +43,8 @@ class ContactsSyncViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val hasPermission = MutableStateFlow(PersonalContactsReader.hasReadPermission(context))
+    private val ipcPaired = MutableStateFlow(eu.reluxgroup.landian.core.security.CrossProfileAuth.isPaired(context))
+    private val contactCount = MutableStateFlow(0)
     private val labels = MutableStateFlow<List<String>>(emptyList())
     private val syncing = MutableStateFlow(false)
     private val summary = MutableStateFlow<ContactSyncSummary?>(null)
@@ -48,16 +52,21 @@ class ContactsSyncViewModel @Inject constructor(
     val uiState: StateFlow<ContactsSyncUiState> = combine(
         prefs.settingsFlow,
         hasPermission,
+        ipcPaired,
+        contactCount,
         labels,
         syncing,
         summary,
-    ) { settings, perm, availLabels, isSyncing, sum ->
+    ) { values ->
+        @Suppress("UNCHECKED_CAST")
         ContactsSyncUiState(
-            settings = settings,
-            hasReadContactsPermission = perm,
-            availableLabels = availLabels,
-            isSyncing = isSyncing,
-            lastSummary = sum,
+            settings = values[0] as LandianSettingsSnapshot,
+            hasReadContactsPermission = values[1] as Boolean,
+            isIpcPaired = values[2] as Boolean,
+            personalContactCount = values[3] as Int,
+            availableLabels = values[4] as List<String>,
+            isSyncing = values[5] as Boolean,
+            lastSummary = values[6] as ContactSyncSummary?,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ContactsSyncUiState())
 
@@ -69,10 +78,14 @@ class ContactsSyncViewModel @Inject constructor(
         viewModelScope.launch {
             val granted = PersonalContactsReader.hasReadPermission(context)
             hasPermission.value = granted
+            ipcPaired.value = eu.reluxgroup.landian.core.security.CrossProfileAuth.isPaired(context)
             if (granted) {
-                labels.value = withContext(Dispatchers.IO) {
-                    PersonalContactsReader.readAvailableLabels(context)
+                val (avail, count) = withContext(Dispatchers.IO) {
+                    PersonalContactsReader.readAvailableLabels(context) to
+                        PersonalContactsReader.readAllPersonalContacts(context).size
                 }
+                labels.value = avail
+                contactCount.value = count
             }
         }
     }
@@ -91,6 +104,7 @@ class ContactsSyncViewModel @Inject constructor(
                 }
                 ContactSyncMode.AUTO -> {
                     ContactsSyncWorker.schedulePeriodic(context)
+                    ContactsSyncWorker.scheduleContentUriTrigger(context)
                     runCatching {
                         ContextCompat.startForegroundService(
                             context,
@@ -101,6 +115,41 @@ class ContactsSyncViewModel @Inject constructor(
                         syncNow()
                     }
                 }
+            }
+        }
+    }
+
+    fun buildRepairLaunchIntent(candidateHex: String, code: String): Intent? {
+        val intent = Intent(eu.reluxgroup.landian.ui.ConfirmRepairActivity.ACTION_REQUEST_REPAIR).apply {
+            putExtra(eu.reluxgroup.landian.ui.ConfirmRepairActivity.EXTRA_CANDIDATE_KEY_HEX, candidateHex)
+            putExtra(eu.reluxgroup.landian.ui.ConfirmRepairActivity.EXTRA_VERIFICATION_CODE, code)
+        }
+        return if (eu.reluxgroup.landian.ipc.CrossProfileIntentRouter.routeUnsigned(context, intent)) {
+            intent
+        } else {
+            summary.value = ContactSyncSummary(
+                error = context.getString(eu.reluxgroup.landian.R.string.ipc_repair_work_missing),
+            )
+            null
+        }
+    }
+
+    fun completePersonalRepair(candidateHex: String, returnedCode: String?, expectedCode: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            if (returnedCode == expectedCode &&
+                eu.reluxgroup.landian.core.security.CrossProfileAuth.importHexKey(context, candidateHex)
+            ) {
+                prefs.setIpcPaired(true)
+                ipcPaired.value = true
+                // Immediately establish Work profile IPC binding and sync if permission is granted
+                bridgeClient.getRemoteProfileService()
+                if (PersonalContactsReader.hasReadPermission(context)) {
+                    syncNow()
+                }
+            } else {
+                summary.value = ContactSyncSummary(
+                    error = context.getString(eu.reluxgroup.landian.R.string.ipc_repair_cancelled),
+                )
             }
         }
     }
@@ -124,9 +173,15 @@ class ContactsSyncViewModel @Inject constructor(
     fun syncNow() {
         viewModelScope.launch {
             syncing.value = true
+            ipcPaired.value = eu.reluxgroup.landian.core.security.CrossProfileAuth.isPaired(context)
             val cur = prefs.current()
             val result = bridgeClient.syncPersonalContactsToWork(cur.contactSyncAllowedLabels.toList())
             summary.value = result
+            if (PersonalContactsReader.hasReadPermission(context)) {
+                contactCount.value = withContext(Dispatchers.IO) {
+                    PersonalContactsReader.readAllPersonalContacts(context).size
+                }
+            }
             syncing.value = false
         }
     }

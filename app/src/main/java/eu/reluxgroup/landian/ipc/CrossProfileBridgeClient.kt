@@ -76,6 +76,59 @@ class CrossProfileBridgeClient @Inject constructor(
     fun isRemoteProfileServiceAlive(): Boolean =
         remoteProfileService?.let { runCatching { it.ping(); true }.getOrDefault(false) } == true
 
+    /**
+     * Self-healing lazy binder to Work profile's `ILandianService` via `ILandianServiceCallback`
+     * inside a signed `ACTION_START_SERVICE` cross-profile Intent.
+     * Works reliably from any Activity, ViewModel, Service, or background WorkManager worker
+     * without depending on `startActivityForResult`.
+     */
+    suspend fun getRemoteProfileService(): ILandianService? = withContext(Dispatchers.IO) {
+        remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
+            ?.let { return@withContext it }
+
+        if (!eu.reluxgroup.landian.core.security.CrossProfileAuth.isPaired(context)) {
+            return@withContext null
+        }
+
+        withTimeoutOrNull(6_000L) {
+            suspendCancellableCoroutine { cont ->
+                val callback = object : ILandianServiceCallback.Stub() {
+                    override fun onConnected(service: ILandianService?) {
+                        if (service != null) {
+                            runCatching {
+                                service.setStartActivityProxy(
+                                    object : IStartActivityProxy.Stub() {
+                                        override fun startActivity(intent: Intent?) {
+                                            if (intent != null) {
+                                                CrossProfileIntentRouter.routeUnsigned(context, intent)
+                                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                runCatching { context.startActivity(intent) }
+                                            }
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        remoteProfileService = service
+                        if (cont.isActive) cont.resume(service)
+                    }
+                }
+                val intent = Intent(CrossProfileProxyActivity.ACTION_START_SERVICE).apply {
+                    putExtra("extra", Bundle().apply { putBinder("callback", callback.asBinder()) })
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                if (!CrossProfileIntentRouter.routeSigned(context, intent)) {
+                    if (cont.isActive) cont.resume(null)
+                    return@suspendCancellableCoroutine
+                }
+                runCatching { context.startActivity(intent) }.onFailure { err ->
+                    LocalCrashLogger.recordException(context, "getRemoteProfileService", err)
+                    if (cont.isActive) cont.resume(null)
+                }
+            }
+        }
+    }
+
     private suspend fun getLocalProfileService(): ILandianService? = withContext(Dispatchers.Main) {
         localProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }?.let { return@withContext it }
         withTimeoutOrNull(4_000L) {
@@ -171,8 +224,7 @@ class CrossProfileBridgeClient @Inject constructor(
     }
 
     suspend fun loadWorkApps(showSystem: Boolean): List<AppInfoParcel> = withContext(Dispatchers.IO) {
-        val svc = remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
-            ?: return@withContext emptyList()
+        val svc = getRemoteProfileService() ?: return@withContext emptyList()
         withTimeoutOrNull(6_000L) {
             suspendCancellableCoroutine { cont ->
                 runCatching {
@@ -196,7 +248,7 @@ class CrossProfileBridgeClient @Inject constructor(
                 LandianBadgeComposer.drawableToBitmap(info.loadUnbadgedIcon(context.packageManager), 128)
             }.getOrNull()
         }
-        val svc = remoteProfileService ?: return@withContext null
+        val svc = getRemoteProfileService() ?: return@withContext null
         withTimeoutOrNull(3_000L) {
             suspendCancellableCoroutine { cont ->
                 val stubInfo = AppInfoParcel(packageName, packageName, "")
@@ -215,7 +267,7 @@ class CrossProfileBridgeClient @Inject constructor(
     }
 
     suspend fun cloneAppToWork(app: AppInfoParcel): Result<String> = withContext(Dispatchers.IO) {
-        val svc = remoteProfileService
+        val svc = getRemoteProfileService()
             ?: return@withContext Result.failure(IllegalStateException("Work profile service not connected"))
         val outcome: Pair<Int, String> = withTimeoutOrNull(30_000L) {
             suspendCancellableCoroutine<Pair<Int, String>> { cont ->
@@ -242,7 +294,7 @@ class CrossProfileBridgeClient @Inject constructor(
     }
 
     suspend fun uninstallWorkApp(app: AppInfoParcel): Result<Unit> = withContext(Dispatchers.IO) {
-        val svc = remoteProfileService ?: return@withContext Result.failure(IllegalStateException("Work profile offline"))
+        val svc = getRemoteProfileService() ?: return@withContext Result.failure(IllegalStateException("Work profile offline"))
         val ok = withTimeoutOrNull(20_000L) {
             suspendCancellableCoroutine { cont ->
                 runCatching {
@@ -261,16 +313,16 @@ class CrossProfileBridgeClient @Inject constructor(
     }
 
     suspend fun freezeWorkApp(packageName: String) = withContext(Dispatchers.IO) {
-        runCatching { remoteProfileService?.freezeApp(packageName) }
+        runCatching { getRemoteProfileService()?.freezeApp(packageName) }
     }
 
     suspend fun unfreezeWorkApp(packageName: String) = withContext(Dispatchers.IO) {
-        runCatching { remoteProfileService?.unfreezeApp(packageName) }
+        runCatching { getRemoteProfileService()?.unfreezeApp(packageName) }
     }
 
     suspend fun freezeWorkApps(packages: List<String>) = withContext(Dispatchers.IO) {
         if (packages.isEmpty()) return@withContext
-        val svc = remoteProfileService
+        val svc = getRemoteProfileService()
         if (svc != null) {
             runCatching { svc.freezeApps(packages.toMutableList()) }
         } else {
@@ -286,7 +338,7 @@ class CrossProfileBridgeClient @Inject constructor(
 
     suspend fun unfreezeWorkApps(packages: List<String>) = withContext(Dispatchers.IO) {
         if (packages.isEmpty()) return@withContext
-        runCatching { remoteProfileService?.unfreezeApps(packages.toMutableList()) }
+        runCatching { getRemoteProfileService()?.unfreezeApps(packages.toMutableList()) }
     }
 
     fun launchUnfreezeWorkApp(packageName: String) {
@@ -314,7 +366,7 @@ class CrossProfileBridgeClient @Inject constructor(
             }
         }
 
-        val remote = remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
+        val remote = getRemoteProfileService()
         if (remote != null) {
             return@withContext runCatching {
                 remote.applyBridgePolicyJson(encoded)
@@ -344,7 +396,7 @@ class CrossProfileBridgeClient @Inject constructor(
     suspend fun triggerPanicLockdown(): PolicyResult<Unit> = withContext(Dispatchers.IO) {
         val isolated = BridgePolicyConfig.fromPreset(BridgePreset.ISOLATED)
         prefs.updateBridgePolicy(isolated)
-        val remote = remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
+        val remote = getRemoteProfileService()
         if (remote != null) {
             runCatching { remote.triggerPanicLockdown() }
         } else {
@@ -395,7 +447,7 @@ class CrossProfileBridgeClient @Inject constructor(
         val personalLabel = context.getString(eu.reluxgroup.landian.R.string.profile_personal)
         val personalProbes = policyManager.runCrossProfileSelfTest(personalLabel)
 
-        val remote = remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
+        val remote = getRemoteProfileService()
         val workReachable = remote != null || policyManager.isProfileOwner()
 
         val workProbes: List<CrossProfileProbeResult> = when {
@@ -449,12 +501,17 @@ class CrossProfileBridgeClient @Inject constructor(
     ): eu.reluxgroup.landian.core.contacts.ContactSyncSummary = withContext(Dispatchers.IO) {
         if (!eu.reluxgroup.landian.core.contacts.PersonalContactsReader.hasReadPermission(context)) {
             return@withContext eu.reluxgroup.landian.core.contacts.ContactSyncSummary(
-                error = "READ_CONTACTS permission not granted in Personal profile",
+                error = context.getString(eu.reluxgroup.landian.R.string.contacts_perm_missing),
             )
         }
-        val remote = remoteProfileService?.takeIf { runCatching { it.ping(); true }.getOrDefault(false) }
+        if (!eu.reluxgroup.landian.core.security.CrossProfileAuth.isPaired(context)) {
+            return@withContext eu.reluxgroup.landian.core.contacts.ContactSyncSummary(
+                error = context.getString(eu.reluxgroup.landian.R.string.contacts_ipc_not_paired),
+            )
+        }
+        val remote = getRemoteProfileService()
             ?: return@withContext eu.reluxgroup.landian.core.contacts.ContactSyncSummary(
-                error = "Work profile service unavailable — open Landian with active Work profile",
+                error = context.getString(eu.reluxgroup.landian.R.string.contacts_work_service_unavailable),
             )
 
         return@withContext try {
@@ -502,7 +559,7 @@ class CrossProfileBridgeClient @Inject constructor(
     suspend fun collectFullDiagnostics(): String = withContext(Dispatchers.IO) {
         val config = prefs.current().bridgePolicy
         val localReport = policyManager.buildDiagnosticsReport(config)
-        val remoteReport = runCatching { remoteProfileService?.collectDiagnosticsReport() }.getOrNull()
+        val remoteReport = runCatching { getRemoteProfileService()?.collectDiagnosticsReport() }.getOrNull()
         val selfTest = runFullBridgeSelfTest()
         buildString {
             appendLine(localReport)

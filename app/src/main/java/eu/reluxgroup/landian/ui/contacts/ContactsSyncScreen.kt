@@ -1,6 +1,7 @@
 package eu.reluxgroup.landian.ui.contacts
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,8 +26,10 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Contacts
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,8 +39,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,9 +54,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.reluxgroup.landian.R
 import eu.reluxgroup.landian.core.policy.ContactSyncMode
+import eu.reluxgroup.landian.core.security.CrossProfileAuth
+import eu.reluxgroup.landian.ui.ConfirmRepairActivity
 import eu.reluxgroup.landian.ui.components.SectionCard
 import eu.reluxgroup.landian.ui.theme.LandianBlue
 import java.text.DateFormat
@@ -62,11 +75,75 @@ fun ContactsSyncScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshPermissionAndLabels()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     val permLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) {
         viewModel.refreshPermissionAndLabels()
+    }
+
+    var pendingRepair by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showPersonalRepairDialog by remember { mutableStateOf(false) }
+
+    val repairWorkLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { res ->
+        val candidate = pendingRepair
+        pendingRepair = null
+        if (candidate != null && res.resultCode == Activity.RESULT_OK) {
+            val returnedCode = res.data?.getStringExtra(ConfirmRepairActivity.EXTRA_VERIFICATION_CODE)
+            viewModel.completePersonalRepair(candidate.first, returnedCode, candidate.second)
+        } else if (candidate != null) {
+            viewModel.completePersonalRepair("", null, candidate.second)
+        }
+    }
+
+    if (showPersonalRepairDialog && pendingRepair != null) {
+        val (candidateHex, code) = pendingRepair!!
+        AlertDialog(
+            onDismissRequest = {
+                showPersonalRepairDialog = false
+                pendingRepair = null
+            },
+            title = { Text(stringResource(R.string.ipc_repair_personal_dialog_title)) },
+            text = { Text(stringResource(R.string.ipc_repair_personal_dialog_body, code)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showPersonalRepairDialog = false
+                        val workIntent = viewModel.buildRepairLaunchIntent(candidateHex, code)
+                        if (workIntent != null) {
+                            repairWorkLauncher.launch(workIntent)
+                        } else {
+                            pendingRepair = null
+                        }
+                    },
+                ) {
+                    Text(stringResource(R.string.ipc_repair_confirm_button))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showPersonalRepairDialog = false
+                        pendingRepair = null
+                    },
+                ) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -160,6 +237,31 @@ fun ContactsSyncScreen(
                                 ) {
                                     Text(stringResource(R.string.contacts_perm_grant_btn))
                                 }
+                            } else if (state.personalContactCount > 0) {
+                                Text(
+                                    text = stringResource(R.string.contacts_found_count, state.personalContactCount),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = LandianBlue,
+                                )
+                            }
+                        }
+
+                        if (!state.isIpcPaired) {
+                            Text(
+                                text = stringResource(R.string.contacts_ipc_not_paired),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            OutlinedButton(
+                                onClick = {
+                                    pendingRepair = CrossProfileAuth.generatePendingRepairCandidate()
+                                    showPersonalRepairDialog = true
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(Icons.Rounded.Key, contentDescription = null, tint = LandianBlue)
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(R.string.ipc_repair_menu_title))
                             }
                         }
 

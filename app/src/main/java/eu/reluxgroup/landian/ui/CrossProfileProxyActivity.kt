@@ -25,6 +25,8 @@ import eu.reluxgroup.landian.ipc.CrossProfileIntentRouter
 import eu.reluxgroup.landian.ipc.IAppInstallCallback
 import eu.reluxgroup.landian.ipc.IFileShuttleCallback
 import eu.reluxgroup.landian.ipc.IFileShuttleService
+import eu.reluxgroup.landian.ipc.ILandianService
+import eu.reluxgroup.landian.ipc.ILandianServiceCallback
 import eu.reluxgroup.landian.provider.LandianFileProviderProxy
 import eu.reluxgroup.landian.service.AutoFreezeService
 import kotlinx.coroutines.CoroutineScope
@@ -161,6 +163,12 @@ class CrossProfileProxyActivity : Activity() {
         app.bindLocalProfileService(
             object : ServiceConnection {
                 override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+                    val landianSvc = ILandianService.Stub.asInterface(service)
+                    val cbBinder = intent.getBundleExtra("extra")?.getBinder("callback")
+                    if (cbBinder != null && landianSvc != null) {
+                        val cb = ILandianServiceCallback.Stub.asInterface(cbBinder)
+                        runCatching { cb?.onConnected(landianSvc) }
+                    }
                     val data = Intent().apply {
                         putExtra("extra", Bundle().apply { putBinder("service", service) })
                     }

@@ -29,20 +29,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import eu.reluxgroup.landian.R
 import eu.reluxgroup.landian.core.data.LandianPreferences
 import eu.reluxgroup.landian.core.data.LandianSettingsSnapshot
 import eu.reluxgroup.landian.core.security.BiometricGate
 import eu.reluxgroup.landian.ipc.CrossProfileBridgeClient
-import eu.reluxgroup.landian.ipc.CrossProfileIntentRouter
-import eu.reluxgroup.landian.ipc.ILandianService
-import eu.reluxgroup.landian.ipc.IStartActivityProxy
 import eu.reluxgroup.landian.ui.components.LandianDropBadge
 import eu.reluxgroup.landian.ui.navigation.LandianNavRoot
 import eu.reluxgroup.landian.ui.navigation.Routes
 import eu.reluxgroup.landian.ui.theme.LandianBlue
 import eu.reluxgroup.landian.ui.theme.LandianTheme
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -54,30 +53,6 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var prefs: LandianPreferences
     @Inject lateinit var bridgeClient: CrossProfileBridgeClient
-
-    private val bindRemoteServiceLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult(),
-    ) { result ->
-        if (result.resultCode == RESULT_OK) {
-            val binder = result.data?.getBundleExtra("extra")?.getBinder("service")
-            val remote = ILandianService.Stub.asInterface(binder)
-            if (remote != null) {
-                runCatching {
-                    remote.setStartActivityProxy(
-                        object : IStartActivityProxy.Stub() {
-                            override fun startActivity(intent: Intent?) {
-                                if (intent != null) {
-                                    CrossProfileIntentRouter.routeUnsigned(this@MainActivity, intent)
-                                    runCatching { this@MainActivity.startActivity(intent) }
-                                }
-                            }
-                        },
-                    )
-                }
-                bridgeClient.setRemoteProfileService(remote)
-            }
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -170,9 +145,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun attemptBindWorkService() {
-        val intent = Intent(CrossProfileProxyActivity.ACTION_START_SERVICE)
-        if (CrossProfileIntentRouter.routeSigned(this, intent)) {
-            runCatching { bindRemoteServiceLauncher.launch(intent) }
+        lifecycleScope.launch {
+            bridgeClient.getRemoteProfileService()
         }
     }
 }

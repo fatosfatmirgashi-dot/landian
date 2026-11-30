@@ -245,4 +245,7 @@
     <string name="home_pill_clipboard">Ablage</string>
     <string name="home_pill_contacts">Kontakte</string>
     <string name="home_pill_sealed_telemetry">0/8 Filter · Alle Kanäle gesperrt</string>
+    <string name="contacts_ipc_not_paired">IPC-Schlüssel noch nicht gekoppelt – bitte einmalig unter Einstellungen → IPC-Schlüssel neu koppeln bestätigen.</string>
+    <string name="contacts_work_service_unavailable">Arbeitsprofil-Dienst derzeit nicht erreichbar – prüfe, ob das Arbeitsprofil aktiv (nicht pausiert) und per IPC gekoppelt ist.</string>
+    <string name="contacts_found_count">%1$d Kontakte</string>
 </resources>
