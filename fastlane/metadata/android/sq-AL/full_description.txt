@@ -1,0 +1,7 @@
+Landian (蓝点 = “pikë blu”) është një fork modern me kod të hapur i Shelter (GNU GPLv3). Krijon profilin e punës Android (“Punë”) dhe lidh Privat me Punë përmes një Ure dydrejtimëshe për skedarë, foto dhe mesazhe — 100% offline, pa leje rrjeti dhe pa gjurmues.
+
+Veçoritë:
+• Të gjitha funksionet e Shelter: profil pune, klonim aplikacionesh, ngrirje/shkrirje, Auto-Freeze, shkurtore me simbolin blu Landian.
+• Urë dydrejtimëshe me profile (“Hapur”, “Vetëm skedarë”, “I izoluar”), rregulla individuale, clipboard dhe politika Android 14+ për kontaktet.
+• File Shuttle 2.0: ekran transferimi me dy kolona, DocumentsProvider dydrejtimësh, dosja e sinkronizuar Download/Landian, pasqyrim automatik fotosh dhe historik transferimesh.
+• Paketa Messenger, Orari i Punës, Glance Widget, 3 Quick Settings Tiles, kërkim global, kyçje biometrike, Butoni i Panikut dhe migrimi nga Shelter.

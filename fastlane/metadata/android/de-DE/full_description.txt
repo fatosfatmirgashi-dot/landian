@@ -1,0 +1,8 @@
+Landian (蓝点 = „blauer Tropfen“) ist ein moderner, vollständig quelloffener Fork von Shelter (GPLv3). Die App richtet ein Android-Arbeitsprofil („Arbeit“) ein und macht Privat und Arbeit über eine steuerbare, bidirektionale Bridge für Dateien, Fotos und Messenger durchlässig – komplett offline, ohne Netzwerk-Berechtigung und ohne Tracker.
+
+Funktionen:
+• Alle Shelter-Funktionen: Arbeitsprofil anlegen, Apps klonen (installExistingPackage), einfrieren/auftauen, Auto-Freeze, Launcher-Shortcuts.
+• Bidirektionale Bridge: Teilen & Dokumente in beide Richtungen mit Presets („Offen“, „Nur Dateien“, „Isoliert“), Einzelregeln, Copy/Paste und Android-14+-Kontakte-/Anrufer-ID-Policies.
+• File Shuttle 2.0: Zweispaltiger Transfer-Screen (Privat | Arbeit), bidirektionaler DocumentsProvider, Share-Target „Ins andere Profil senden“, automatischer Landian-Sync-Ordner, Screenshot-/Kamera-Spiegelung, Clipboard-Sync und Verlauf.
+• Messenger-Paket: WhatsApp, WhatsApp Business, Telegram & Signal mit einem Tipp klonen.
+• Komfort & Sicherheit: Arbeitszeit-Plan, Glance-Widget, 3 Quick-Settings-Tiles, globale Suche, Biometrie-Sperre, Panik-Knopf, Diagnose-Screen, Shelter-Migrations-Assistent und lokales Crash-Log.

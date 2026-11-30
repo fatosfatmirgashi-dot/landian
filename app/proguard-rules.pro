@@ -1,21 +1,46 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Landian (eu.reluxgroup.landian) — R8 / ProGuard rules
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Preserve AIDL cross-profile IPC interfaces and Parcelables
+-keep class eu.reluxgroup.landian.ipc.** { *; }
+-keep interface eu.reluxgroup.landian.ipc.** { *; }
+-keep class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Preserve DeviceAdminReceiver, Providers, Services, QS Tiles, Glance Widgets
+-keep public class * extends android.app.admin.DeviceAdminReceiver
+-keep public class * extends android.provider.DocumentsProvider
+-keep public class * extends android.service.quicksettings.TileService
+-keep public class * extends androidx.glance.appwidget.GlanceAppWidget
+-keep public class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver
+-keep public class * extends androidx.glance.appwidget.action.ActionCallback
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Preserve kotlinx.serialization models (SettingsBackup & Migration manifest)
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
+}
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class eu.reluxgroup.landian.core.data.**$$serializer { *; }
+-keepclassmembers class eu.reluxgroup.landian.core.data.** {
+    *** Companion;
+}
+
+# Preserve UniFFI Rust bindings & JNA runtime
+-keep class com.sun.jna.** { *; }
+-keep class * implements com.sun.jna.** { *; }
+-keep class eu.reluxgroup.landian.rust.** { *; }
+-dontwarn java.awt.**
+-dontwarn com.sun.jna.**
+
+# Keep WorkManager Hilt Workers
+-keep public class * extends androidx.work.CoroutineWorker {
+    public <init>(...);
+}
+
+# Clean up debug logging in release while keeping local crash stacktraces readable
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

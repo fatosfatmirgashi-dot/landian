@@ -1,0 +1,18 @@
+# Landian Baseline Profile — hot startup & core navigation paths (compiled into ART profile by AGP)
+HSPLeu/reluxgroup/landian/LandianApplication;->onCreate()V
+HSPLeu/reluxgroup/landian/ui/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLeu/reluxgroup/landian/core/policy/BridgePolicyManager;->**(**)**
+HSPLeu/reluxgroup/landian/core/data/LandianPreferences;->**(**)**
+HSPLeu/reluxgroup/landian/ui/theme/ThemeKt;->**(**)**
+HSPLeu/reluxgroup/landian/ui/home/HomeScreenKt;->**(**)**
+HSPLeu/reluxgroup/landian/ui/home/HomeViewModel;->**(**)**
+HSPLeu/reluxgroup/landian/ui/navigation/LandianNavGraphKt;->**(**)**
+HSPLeu/reluxgroup/landian/ui/apps/AppsScreenKt;->**(**)**
+HSPLeu/reluxgroup/landian/ui/transfer/TransferScreenKt;->**(**)**
+HSPLeu/reluxgroup/landian/service/LandianProfileService;->**(**)**
+HSPLeu/reluxgroup/landian/provider/CrossProfileDocumentsProvider;->**(**)**
+Leu/reluxgroup/landian/LandianApplication;
+Leu/reluxgroup/landian/ui/MainActivity;
+Leu/reluxgroup/landian/core/policy/BridgePolicyManager;
+Leu/reluxgroup/landian/core/policy/BridgePreset;
+Leu/reluxgroup/landian/core/data/LandianPreferences;

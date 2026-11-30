@@ -1,0 +1,1 @@
+Erstveröffentlichung von Landian 1.0.0 (Fork von Shelter, GPLv3): Material 3 Expressive UI, bidirektionale Bridge, File Shuttle 2.0, Messenger-Paket, Arbeitszeit-Plan, Glance-Widget, Quick-Settings-Tiles, Biometrie & Panik-Knopf.

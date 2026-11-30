@@ -1,130 +1,248 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="first_run_alert_cancel">Beenden</string>
-    <string name="first_run_alert_continue">Fortsetzen</string>
-    <string name="first_run_alert">Sie sind dabei, Shelter (dt. \"Bunker\") zu installieren. 
-\n 
-\nDiese Anwendung verwendet die Android-Funktion <b>Arbeitsprofil</b>, um Apps vom verwendeten Hauptsystem zu isolieren. Wenn sie ein Hersteller-/Custom-ROM verwenden, das nicht standardkonform ist (z. B. MIUI), sollten Sie die Installation <b>ABBRECHEN</b> und diese Anwendung <b>NICHT</b> benutzen. 
-\n 
-\nWenn Sie fortfahren, wird Shelter ein Arbeitsprofil für Sie einrichten. 
-\n 
-\nWenn Sie Entwickler sind und Shelter mit ihrem inkompatiblen ROM wie MIUI laufen soll, können Sie gern eine Anfrage stellen. Der Entwickler übernimmt <b>ABSOLUT KEINE VERANTWORTUNG</b>, wenn Sie durch Verwendung eines inkompatiblen ROMs Ihr Gerät zerstören. 
-\n 
-\nIm Laufe der Installation werden Sie eine Benachrichtigung zum Installationsabschluss erhalten, stellen Sie also sicher, dass Ihr Gerät <b>NICHT</b> im \"Bitte nicht stören\"-Modus ist.</string>
-    <string name="device_admin_desc">App-Isolations-Dienst</string>
-    <string name="device_admin_explanation">Shelter muss Geräte-Administrator werden, um Apps isolieren zu können.</string>
-    <string name="notifications_important">Shelter - Achtung</string>
-    <string name="finish_provision_title">Klicken Sie hier, um die Installation von Shelter abzuschliessen</string>
-    <string name="finish_provision_desc">Glückwunsch! Nur noch ein Klick und die Installation von Shelter ist abgeschlossen.</string>
-    <string name="service_title">Shelter-Dienst</string>
-    <string name="service_desc">Shelter läuft jetzt …</string>
-    <string name="service_auto_freeze_title">Auto-Frost ausstehend</string>
-    <string name="service_auto_freeze_desc">Bei der nächsten Bildschirmsperre wird Shelter die Apps automatisch einfrosten, die durch \"Auftauen &amp; Starten\" gestartet wurden.</string>
-    <string name="service_auto_freeze_now">Froste jetzt ein</string>
-    <string name="app_installing">Wird installiert...</string>
-    <string name="fragment_profile_main">Persönlich</string>
-    <string name="fragment_profile_work">Shelter</string>
-    <string name="list_item_disabled">[Eingefrostet] %s</string>
-    <string name="batch_operation">Stapelverabeitung</string>
-    <string name="clone_to_work_profile">Klone zu Shelter (Arbeits-Profil)</string>
-    <string name="clone_to_main_profile">Klone zum persönlichen Profil</string>
-    <string name="uninstall_app">Deinstallieren</string>
-    <string name="freeze_app">Einfrosten</string>
-    <string name="unfreeze_app">Auftauen</string>
-    <string name="launch">Starten</string>
-    <string name="create_unfreeze_shortcut">Erzeuge eine Verknüpfung für Auftauen und/oder Starten</string>
-    <string name="unfreeze_and_launch">Auftauen und starten</string>
-    <string name="auto_freeze">Auto-Frost</string>
-    <string name="allow_cross_profile_widgets">Erlaube Widgets im persönlichen Profil</string>
-    <string name="search">Suche</string>
-    <string name="freeze_all">Alle einfrosten</string>
-    <string name="create_freeze_all_shortcut">Verknüpfung zum Einfrosten aller Apps erzeugen</string>
-    <string name="freeze_all_shortcut">Alle Apps Einfrosten</string>
-    <string name="install_app_to_profile">Ein APK in Shelter installieren</string>
-    <string name="install_app_to_profile_success">Die Installation der App im Arbeits-Profil wurde abgeschlossen.</string>
-    <string name="show_all">Zeige alle Apps</string>
-    <string name="show_all_warning">Die Nutzung von Apps, die in der Liste ausgeblendet sind, kann zu Abstürzen und allem möglichen unerwartetem Verhalten führen. Dieses Feature kann aber nützlich sein, wenn vom Hersteller fehlerhaft angepasste ROMs nicht alle notwendigen System-Apps für das Arbeits-Profil zur Verfügung stellen. Wenn sie fortfahren, handeln Sie auf eigenes Risiko.</string>
-    <string name="settings">Einstellungen</string>
-    <string name="settings_interaction">Interaktion</string>
-    <string name="settings_cross_profile_file_chooser">Datei-Shuttle</string>
-    <string name="settings_cross_profile_file_chooser_desc">Datei-Shuttle ermöglicht den Zugriff auf Dateien des persönlichen Profils vom Arbeitsprofil und umgekehrt. Sie können Dateien durchsuchen, ansehen, auswählen und kopieren. Dazu können der systemeigene Dateimanager oder auch Apps mit Dateizugriff benutzt werden. Diese Apps erhalten lediglich temporären Zugriff auf die ausgewählten Dateien, die eigentliche Dateisystem-Isolation bleibt bestehen.</string>
-    <string name="settings_services">Dienste</string>
-    <string name="settings_auto_freeze_service">Auto-Frost Dienst</string>
-    <string name="settings_auto_freeze_service_desc">Bei Bildschirmsperre automatisch Apps einfrosten, die über die Verknüpfung für \"Auftauen &amp; Starten\" gestartet wurden.</string>
-    <string name="settings_auto_freeze_delay">Auto-Frost Verzögerung</string>
-    <string name="settings_dont_freeze_foreground">Apps, die im Vordergrund laufen nicht einfrosten</string>
-    <string name="settings_dont_freeze_foreground_desc">Apps, die im Vordergrund mit sichtbarer Aktivität laufen, NICHT bei Bildschirmsperre einfrosten. Dies kann für Apps wie Music-Player nützlich sein. Nachträglich können diese über die Verknüpfung \"Batch Freeze Shortcut\" manuell eingefrostet werden.</string>
-    <string name="settings_about">Über das Programm</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_source_code">Quelltext</string>
-    <string name="settings_bug_report">Fehler melden / Probleme lösen</string>
-    <string name="device_admin_toast">Shelter benötigt Geräteadministrator-Rechte. Bitte versuchen sie es noch einmal.</string>
-    <string name="provision_still_pending">Bitte warten Sie, bis Ihr Shelter-Profil eingerichtet wurde …</string>
-    <string name="provision_finished">Die Einrichtung von Shelter ist abgeschlossen. Das Programm wird jetzt neu gestartet. Sollte Shelter nicht automatisch starten, rufen Sie das Programm erneut manuell über das Shelter-Symbol auf.</string>
-    <string name="msg_device_unsupported">Zugriff verweigert oder nicht unterstütztes Gerät</string>
-    <string name="work_profile_not_found">Das Arbeits-Profil wurde nicht gefunden. Bitte starten Sie die App nochmals, um das Profil erneut bereitzustellen.</string>
-    <string name="work_profile_provision_failed">Das Arbeits-Profil konnte nicht bereitgestellt werden. Bitte starten Sie Shelter erneut.</string>
-    <string name="work_mode_disabled">Anscheinend haben Sie das Arbeits-Profil vor dem Starten von Shelter abgeschaltet. Sofern Sie es jetzt eingeschaltet haben, starten Sie Shelter erneut.</string>
-    <string name="clone_success">Die Anwendung \"%s\" wurde erfolgreich geklont</string>
-    <string name="uninstall_success">Die Anwendung \"%s\" wurde erfolgreich deinstalliert</string>
-    <string name="freeze_success">Die Anwendung \"%s\" wurde erfolgreich eingefrostet</string>
-    <string name="unfreeze_success">Die Anwendung \"%s\" wurde erfolgreich aufgetaut</string>
-    <string name="clone_fail_system_app">Das Klonen von System-Apps in ein Profil, auf das Shelter keinen Zugriff hat ist fehlgeschlagen.</string>
-    <string name="uninstall_fail_system_app">Die Deinstallation von System-Apps in einem Profil, auf das Shelter keinen Zugriff hat, ist fehlgeschlagen.</string>
-    <string name="unsupported_launcher">Das Hinzufügen einer Verknüpfung zu Ihrem Startprogramm ist fehlgeschlagen. Bitte kontaktieren sie den Entwickler, um weitere Informationen zu erhalten.</string>
-    <string name="app_context_menu_title">Aktionen für %s</string>
-    <string name="freeze_all_success">Alle Anwendungen aus der \"Auto-Frost\" Liste wurden erfolgreich eingefrostet.</string>
-    <string name="shortcut_create_success">Eine Verknüpfung wurde Ihrem Startprogramm hinzugefügt.</string>
-    <string name="request_usage_stats">Shelter benötigt Zugriffsrechte auf <b>Nutzungs-Statistiken</b>. Bitte erteilen Sie die nötigen Zugriffsrechte für <b>BEIDE</b> Shelter Apps, die nach Klick auf \"OK\" im folgenden Dialog angezeigt werden. Bei Nichterteilung der Zugriffsrechte kann diese Programmfunktion nicht korrekt ausgeführt werden.</string>
-    <string name="launch_app_fail">Die Anwendung %s konnte nicht gestartet werden, das sie keine grafische Benutzeroberfläche hat.</string>
-    <string name="request_storage_manager">Shelter benötigt Zugriff auf <b>Alle Dateien</b> um Datei-Shuttle anbieten zu können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) Shelter-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden.</string>
-    <string name="request_system_alert">Damit der Datei-Shuttle korrekt funktioniert, muss Shelter über anderen Anwendungen eingeblendet werden können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) Shelter-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden. Diese Berechtigung wird genutzt, um die Datei-Shuttle-Dienste im Hintergrund zu starten.</string>
-    <string name="miui_cannot_clone">Das Klonen von Nicht-System-Apps in das Arbeits-Profil ist derzeit unter MIUI nicht möglich. Bitte klonen sie den App-Store Ihres Systems (z.B. <b>Play Store</b>) in ihr Arbeits-Profil und installieren sie ihre benötigten Anwendungen von dort aus.</string>
-    <string name="continue_anyway">Trotzdem fortsetzen</string>
-    <string name="settings_translate">Übersetzung</string>
-    <string name="documents_ui">Datei-Manager-Oberfläche</string>
-    <string name="settings_block_contacts_searching">Blockiere Suche nach Kontakten</string>
-    <string name="settings_block_contacts_searching_desc">Zugriff vom persönlichen Profil zu den Kontakten im Arbeitsprofil blockieren.</string>
-    <string name="setup_wizard_ready">Bereit?</string>
-    <string name="setup_wizard_please_wait">Bitte warten…</string>
-    <string name="setup_wizard_please_wait_text">Wir versuchen, das Arbeitsprofil zu initialisieren und Shelter auf deinem Gerät einzurichten.</string>
-    <string name="setup_wizard_failed">Einrichtung fehlgeschlagen</string>
-    <string name="setup_wizard_action_required">Handeln erforderlich</string>
-    <string name="setup_wizard_action_required_text">Du solltest nun eine Benachrichtigung von Shelter sehen. <b>Bitte tippe auf diese Benachrichtigung</b>, um den Einrichtungsprozess abzuschließen.
-\n
-\nWenn du die Benachrichtigung nicht siehst stelle sicher, dass dein Gerät nicht im \"Nicht stören\"-Modus ist und versuche, das Benachrichtigungspanel herunterzuziehen.
-\n
-\nUm Shelter zurückzusetzen und von vorne zu beginnen kannst du die Daten von Shelter in den Einstellungen löschen.</string>
-    <string name="setup_wizard_compatibility_text">Shelter wurde auf AOSP-ähnlichen Android-Derivaten entwickelt und getestet. Diese schließen AOSP (Android Open Source Project), Google Android (auf Pixels) sowie <b>die meisten auf AOSP basierenden open-source-Custom-ROMs</b> wie beispielsweise LineageOS ein. Wenn auf deinem Telefon eines der oben genannten Android-Derivate läuft, dann Glückwunsch! Shelter wird wahrscheinlich korrekt auf deinem Gerät funktionieren.
-\n
-\nEinige Geräteanbieter fügen dem Android-Basiscode sehr tiefgehende Anpassungen hinzu, welche in Konflikten, Inkompatibilität und unerwartetem Verhalten enden können. Einige Custom-ROMs fügen ebenfalls kompatibilitätshindernde Änderungen hinzu, wobei diese seltener vorzufinden sind als anbieterverursachte Inkompatibilitäten.
-\n
-\nShelter ist lediglich eine Schnittstelle zur Arbeitsprofil-Funktion die das System bereitstellt. Wenn diese Systemfunktion kaputt oder nicht standardisiert ist, <b>kann Shelter dieses Problem nicht auf magische Weise selbstständig beheben.</b> Wenn du momentan eine durch den Anbieter modifizierte Androidversion nutzt, die für das Kaputtmachen der Arbeitsprofilfunktion bekannt ist: <b>Du wurdest gewarnt</b>. Du kannst trotzdem fortfahren, aber es gibt keine Garantie, dass Shelter unter diesen Umständen korrekt funktioniert.</string>
-    <string name="setup_wizard_ready_text">Wir sind nun bereit, Shelter für dich einzurichten. Falls dein Gerät mit Android 7 oder älter läuft, stelle bitte zuerst sicher, dass sich dein Gerät <b>nicht</b> im \"Nicht stören\"-Modus befindet. Du wirst später <b>eine Benachrichtigung antippen</b> müssen, um den Einrichtungsprozess abzuschließen.
-\n
-\nWenn du bereit bist, tippe auf \"Weiter\", um den Einrichtungsprozess zu starten.</string>
-    <string name="setup_wizard_failed_text">Es tut uns leid dir mitzuteilen, dass es uns nicht gelungen ist, Shelter für dich einzurichten.
-\n
-\nWenn dein Gerät bereits ein Arbeitsprofil hatte, entweder von einer früheren Installation von Shelter oder von einer anderen Anwendung, musst du dieses Profil unter Einstellungen -&gt; Konto entfernen, bevor Shelter fortgesetzt werden kann.
-\n
-\nAndernfalls, wenn du die Einrichtung nicht selbstständig abgebrochen hast, ist der Grund für das Fehlschlagen höchstwahrscheinlich ein stark modifiziertes System oder ein Konflikt zwischen Shelter und anderen Arbeitsprofilverwaltern. Leider gibt es nicht viel, das wir diesbezüglich unternehmen können.
-\n
-\nTippe auf \"Weiter\" zum Beenden.</string>
-    <string name="setup_wizard_welcome">Willkommen bei Shelter</string>
-    <string name="setup_wizard_welcome_text">Shelter ist eine Anwendung, mit der du andere Anwendungen in einem isolierten Profil ausführen kannst. Dazu nutzt es die <b>Arbeitsprofil</b>-Funktion von Android.
-\n
-\nKlicke auf \"Weiter\", und wir werden dich mit weiteren Informationen über Shelter versorgen und dich durch den Einrichtungsprozess führen.
-\n
-\nWir empfehlen dir, alle folgenden Seiten sorgfältig durchzulesen.</string>
-    <string name="setup_wizard_permissions_text">Standardmäßig wird Shelter nicht nach einzelnen Berechtigungen fragen. Allerdings wird Shelter, nachdem du den Einrichtungsprozess beginnst, versuchen ein Arbeitsprofil einzurichten und wird infolgedessen <b>Profilverwalter</b> dieses Profils.
-\n
-\nDies gibt Shelter eine umfangreiche Liste an Berechtigungen innerhalb des Profils, vergleichbar mit denen eines Geräteadministrators, allerdings beschränkt auf das Profil. Profilverwalter zu sein ist für die meisten Funktionen von Shelter zwingend nötig.
-\n
-\nEinige erweiterte Funktionen von Shelter benötigen eventuell mehr Berechtigungen <b>außerhalb</b> des Arbeitsprofils. Shelter wird beim Aktivieren der entsprechenden Funktionen separat nach diesen Berechtigungen fragen, sofern nötig.</string>
-    <string name="setup_wizard_compatibility">Kompatibilität</string>
-    <string name="setup_wizard_permissions">Ein Wort zu den Berechtigungen</string>
-    <string name="allow_cross_profile_interaction">Profilübergreifende Interaktion erlauben</string>
-    <string name="payment_stub_description">Zahlungsdienst Platzhalter (NICHT VERWENDEN)</string>
-    <string name="settings_payment_stub">Zahlungsdienst-Platzhalter</string>
-    <string name="settings_payment_stub_desc">Richten Sie einen unechten NFC Zahlungsdienst im Hauptprofil ein, so dass die kontaktlosen Zahlungsoptionen unter Einstellungen - NFC aktiviert werden. So kann ein Zahlungsanbieter im Arbeitsprofil eingerichtet und gewählt werden. Damit wird ein Fehler in Android umgangen, der es unmöglich macht, im Arbeitsprofil einen Zahlungsanbieter auszuwählen, wenn kein Zahlungsdienst im Hauptprofil verfügbar ist.</string>
+    <string name="app_name">Landian</string>
+    <string name="app_tagline">蓝点 · Blauer Tropfen zwischen Privat &amp; Arbeit</string>
+
+    <!-- Profile -->
+    <string name="profile_personal">Privat</string>
+    <string name="profile_work">Arbeit</string>
+    <string name="profile_active">Aktiv</string>
+    <string name="profile_paused">Pausiert</string>
+    <string name="profile_not_setup">Nicht eingerichtet</string>
+
+    <!-- Device Admin & Provisioning -->
+    <string name="device_admin_label">Landian Profil-Verwaltung</string>
+    <string name="device_admin_desc">Verwaltet das Arbeitsprofil „Arbeit“ und die bidirektionale Bridge zu „Privat“.</string>
+    <string name="provision_finished">Arbeitsprofil „Arbeit“ ist bereit.</string>
+    <string name="finish_provision_title">Landian-Einrichtung abschließen</string>
+    <string name="finish_provision_desc">Tippen, um Arbeitsprofil-Richtlinien und Bridge-Regeln anzuwenden.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Bridge</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_transfer">Transfer</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Bridge Zustände & Presets -->
+    <string name="bridge_preset_open">Offen</string>
+    <string name="bridge_preset_files_only">Nur Dateien</string>
+    <string name="bridge_preset_isolated">Isoliert</string>
+    <string name="bridge_status_flowing">Fließend · Austausch in beide Richtungen aktiv</string>
+    <string name="bridge_status_dripping">Tropfend · Nur Dateien &amp; Dokumente</string>
+    <string name="bridge_status_sealed">Geschlossen · Profile strikt getrennt</string>
+    <string name="bridge_open_warning_title">„Offen“ hebt die Profil-Isolation auf</string>
+    <string name="bridge_open_warning_body">Apps in Privat und Arbeit können Inhalte, Medien, Zwischenablage und Dokumente frei in beide Richtungen austauschen. Für strengere Trennung „Nur Dateien“ oder „Isoliert“ wählen.</string>
+    <string name="bridge_settings_title">Bridge-Einstellungen</string>
+    <string name="bridge_intent_rules">Cross-Profile-Intent-Regeln</string>
+    <string name="bridge_rule_send">Einzelne Inhalte teilen (ACTION_SEND)</string>
+    <string name="bridge_rule_send_multiple">Mehrere Inhalte teilen (ACTION_SEND_MULTIPLE)</string>
+    <string name="bridge_rule_view">Dateien &amp; Links öffnen (ACTION_VIEW)</string>
+    <string name="bridge_rule_get_content">Inhalte auswählen (ACTION_GET_CONTENT)</string>
+    <string name="bridge_rule_open_document">Dokumente öffnen (ACTION_OPEN_DOCUMENT)</string>
+    <string name="bridge_rule_pick">Medien auswählen (ACTION_PICK)</string>
+    <string name="bridge_rule_create_document">Dokumente speichern (ACTION_CREATE_DOCUMENT)</string>
+    <string name="bridge_rule_image_capture">Kamera-Aufnahme (IMAGE_CAPTURE)</string>
+    <string name="bridge_copy_paste">Zwischenablage zwischen Profilen</string>
+    <string name="bridge_contacts_search">Kontakte zwischen Profilen sichtbar</string>
+    <string name="bridge_caller_id">Anrufer-ID zwischen Profilen sichtbar</string>
+    <string name="bridge_cross_profile_packages">Cross-Profile-Pakete (Android 11+)</string>
+    <string name="bridge_apply_now">Richtlinien anwenden</string>
+
+    <!-- Startscreen Aktionen -->
+    <string name="home_quick_actions">Schnellaktionen</string>
+    <string name="action_pause_work">Arbeit pausieren</string>
+    <string name="action_resume_work">Arbeit fortsetzen</string>
+    <string name="action_freeze_all">Alle einfrieren</string>
+    <string name="action_messenger_pack">Messenger-Paket</string>
+    <string name="action_global_search">Apps &amp; Dateien durchsuchen</string>
+    <string name="action_panic_title">Panik-Knopf</string>
+    <string name="action_panic_desc">Alle Bridge-Regeln sofort schließen und Arbeit pausieren.</string>
+    <string name="action_panic_confirm">Jetzt abriegeln</string>
+    <string name="panic_executed">Panik-Modus aktiv: Bridge geschlossen und Arbeit pausiert.</string>
+
+    <!-- Apps & Messenger-Paket -->
+    <string name="apps_search_hint">Apps filtern…</string>
+    <string name="apps_show_system">System-Apps anzeigen</string>
+    <string name="apps_clone_to_work">Nach Arbeit klonen</string>
+    <string name="apps_uninstall">Deinstallieren</string>
+    <string name="apps_freeze">Einfrieren</string>
+    <string name="apps_unfreeze">Auftauen</string>
+    <string name="apps_unfreeze_launch">Auftauen &amp; starten</string>
+    <string name="apps_auto_freeze">Auto-Freeze bei Sperre</string>
+    <string name="apps_create_shortcut">Landian-Shortcut</string>
+    <string name="apps_rename_clone">In Landian umbenennen</string>
+    <string name="apps_frozen_badge">Eingefroren</string>
+    <string name="apps_update_note">Geklonte Apps teilen die APK mit dem privaten Profil und erhalten Updates automatisch. Nur in Arbeit installierte Apps müssen separat aktualisiert werden.</string>
+    <string name="messenger_pack_title">Messenger-Paket</string>
+    <string name="messenger_pack_subtitle">WhatsApp, WhatsApp Business, Telegram und Signal mit einem Tipp nach Arbeit klonen.</string>
+    <string name="messenger_pack_hint">Hinweis: Die zweite Instanz benötigt entweder eine eigene Rufnummer oder wird per „Als verknüpftes Gerät“ gekoppelt.</string>
+    <string name="messenger_clone_all">Alle installierten klonen</string>
+    <string name="messenger_already_in_work">In Arbeit</string>
+    <string name="messenger_not_installed">In Privat nicht installiert</string>
+
+    <!-- File Shuttle 2.0 / Transfer -->
+    <string name="transfer_title">Transfer</string>
+    <string name="transfer_copy">Kopieren</string>
+    <string name="transfer_move">Verschieben</string>
+    <string name="transfer_select_mode">Mehrfachauswahl</string>
+    <string name="transfer_sync_folder">Landian-Ordner (Download/Landian)</string>
+    <string name="transfer_sync_folder_desc">Synchronisiert Dateien in Download/Landian automatisch in beide Profile.</string>
+    <string name="transfer_auto_mirror_screenshots">Screenshots automatisch spiegeln</string>
+    <string name="transfer_auto_mirror_camera">Kamera-Fotos automatisch spiegeln</string>
+    <string name="transfer_direction_p_to_w">Privat → Arbeit</string>
+    <string name="transfer_direction_w_to_p">Arbeit → Privat</string>
+    <string name="transfer_direction_both">Beide Richtungen</string>
+    <string name="transfer_clipboard_sync">Zwischenablage synchronisieren</string>
+    <string name="transfer_clipboard_text_only">Nur Text</string>
+    <string name="transfer_history">Transfer-Verlauf</string>
+    <string name="transfer_resend">Erneut senden</string>
+    <string name="transfer_open">Öffnen</string>
+    <string name="transfer_share">Teilen</string>
+    <string name="transfer_empty_dir">Ordner ist leer</string>
+    <string name="transfer_empty_history">Noch keine Transfers</string>
+    <string name="share_to_other_profile">Ins andere Profil senden</string>
+    <string name="transfer_incoming_title">Datei über Landian empfangen</string>
+    <string name="transfer_incoming_body">%1$s in Download/Landian gespeichert</string>
+
+    <!-- Einstellungen, Arbeitszeit-Plan, Sicherheit, OEM, Diagnose, Über -->
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_theme_dark">Dunkel (Midnight Blue)</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_dynamic_color">Dynamic Color (Material You)</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_autofreeze">Auto-Freeze &amp; File Shuttle</string>
+    <string name="settings_autofreeze_enable">Auto-Freeze-Dienst</string>
+    <string name="settings_autofreeze_skip_fg">Vordergrund-App nicht einfrieren</string>
+    <string name="settings_autofreeze_delay">Verzögerung bis Einfrieren (Sekunden)</string>
+    <string name="settings_file_shuttle_provider">Cross-Profile DocumentsProvider</string>
+    <string name="settings_work_schedule">Arbeitszeit-Plan</string>
+    <string name="settings_work_schedule_desc">Arbeitsprofil außerhalb fester Zeiten pausieren bzw. Apps einfrieren, mit Ausnahmen pro App.</string>
+    <string name="settings_work_schedule_note">Android erlaubt das direkte Pausieren des Arbeitsprofils je nach System nicht jedem Profile Owner. Ist Pausieren nicht verfügbar, friert Landian zuverlässig alle nicht ausgenommenen Arbeits-Apps ein.</string>
+    <string name="settings_security">Sicherheit</string>
+    <string name="settings_biometric_app">Biometrie-Sperre für Landian</string>
+    <string name="settings_biometric_transfer">Biometrie-Sperre für Transfer</string>
+    <string name="settings_backup_export">Einstellungen exportieren (JSON)</string>
+    <string name="settings_backup_import">Einstellungen importieren (JSON)</string>
+    <string name="settings_oem_check">Hersteller- &amp; Akku-Check</string>
+    <string name="settings_diagnostics">Diagnose (Aktive Richtlinien)</string>
+    <string name="settings_crash_log">Lokales Crash-Log</string>
+    <string name="settings_crash_share">Log teilen</string>
+    <string name="settings_crash_clear">Log leeren</string>
+    <string name="settings_crash_empty">Keine Abstürze protokolliert.</string>
+    <string name="settings_onboarding">Einrichtung &amp; Shelter-Migration</string>
+    <string name="settings_about">Über Landian</string>
+
+    <!-- Onboarding & Migration -->
+    <string name="onboarding_step1_title">Zwei Bereiche, ein klarer Fluss</string>
+    <string name="onboarding_step1_body">Landian erstellt ein Android-Arbeitsprofil („Arbeit“) neben „Privat“ und öffnet eine steuerbare Bridge für Dateien, Fotos und Messenger in beide Richtungen.</string>
+    <string name="onboarding_step2_title">Nur ein Arbeitsprofil pro Gerät</string>
+    <string name="onboarding_step2_body">Android unterstützt pro Gerät nur ein Arbeitsprofil. Ein bestehendes Shelter-Profil muss vorher entfernt werden – exportiere vorher deine App-Liste im Migrations-Assistenten.</string>
+    <string name="onboarding_migration_title">Shelter-Migrations-Assistent</string>
+    <string name="onboarding_migration_export">App-Liste aus altem Profil exportieren</string>
+    <string name="onboarding_migration_reclone">Exportierte Apps automatisch klonen</string>
+    <string name="onboarding_migration_remove_old">Arbeitsprofil-Einstellungen öffnen</string>
+    <string name="onboarding_provision_now">Landian-Arbeitsprofil anlegen</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_done">Landian öffnen</string>
+
+    <!-- Hersteller-Check -->
+    <string name="oem_battery_ok">Akku-Optimierung ist deaktiviert</string>
+    <string name="oem_battery_restricted">Akku-Optimierung aktiv (kann Auto-Freeze oder Sync beenden)</string>
+    <string name="oem_open_battery_settings">Akku-Optimierung ausschalten</string>
+    <string name="oem_open_autostart">Hersteller-Einstellungen öffnen</string>
+
+    <!-- Über & Credits -->
+    <string name="about_license_title">Lizenz: GNU GPLv3</string>
+    <string name="about_credits_title">Credits &amp; Ursprung</string>
+    <string name="about_credits_body">Landian (蓝点) ist ein Fork von Shelter von Peter Cai (PeterCxy), lizenziert unter GNU GPLv3.\nOriginal-Repositories:\n• https://github.com/PeterCxy/Shelter\n• https://git.angry.im/PeterCxy/Shelter</string>
+    <string name="about_badge_note_title">Hinweis zum blauen Landian-Badge</string>
+    <string name="about_badge_note_body">Das System-Koffer-Badge des Launchers auf Arbeitsprofil-App-Icons lässt sich unter Android nicht durch eine Profile-Owner-App ersetzen. Das blaue Landian-Badge (#00A8E1) erscheint daher auf allen von Landian erstellten Shortcuts, in der App-Liste, im Transfer-Verlauf und als monochromes Small Icon in Benachrichtigungen.</string>
+    <string name="about_privacy_note">100 % offline: keine Netzwerk-Berechtigung, keine Telemetrie, keine Tracker.</string>
+
+    <!-- Benachrichtigungen, Tiles, Widget -->
+    <string name="service_title">Landian Bridge aktiv</string>
+    <string name="service_desc">Hält die Verbindung zwischen Privat und Arbeit bereit.</string>
+    <string name="service_auto_freeze_title">Landian Auto-Freeze</string>
+    <string name="service_auto_freeze_desc">Friert gestartete Arbeits-Apps nach dem Sperren ein.</string>
+    <string name="service_auto_freeze_now">Jetzt einfrieren</string>
+    <string name="service_sync_title">Landian Ordner- &amp; Medien-Sync</string>
+    <string name="service_sync_desc">Überwacht Download/Landian und aktive Spiegelungs-Regeln.</string>
+    <string name="freeze_all_success">Auto-Freeze-Liste eingefroren.</string>
+    <string name="launch_app_fail">%1$s konnte nicht gestartet werden</string>
+    <string name="shortcut_created">Landian-Shortcut erstellt.</string>
+    <string name="unsupported_launcher">Dieser Launcher unterstützt keine angehefteten Shortcuts.</string>
+    <string name="tile_bridge_label">Bridge an/aus</string>
+    <string name="tile_pause_work_label">Arbeit pausieren</string>
+    <string name="tile_send_last_file_label">Letzte Datei senden</string>
+    <string name="widget_title">Landian Bridge</string>
+    <string name="widget_description">Zeigt Bridge-Status, pausiert Arbeit und öffnet Schnell-Transfer.</string>
+    <string name="biometric_prompt_title">Landian entsperren</string>
+    <string name="biometric_prompt_subtitle">Authentifizieren für Zugriff auf Profile oder Transfers</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_save">Speichern</string>
+    <string name="common_close">Schließen</string>
+    <string name="common_retry">Erneut versuchen</string>
+
+    <!-- Optional Usage Stats Begründung (Auto-Freeze) -->
+    <string name="usage_stats_rationale_title">Nutzungszugriff (optional)</string>
+    <string name="usage_stats_rationale_body">Auto-Freeze funktioniert auch ohne diese Berechtigung. Nur wenn die aktuell geöffnete Vordergrund-App beim Sperren verschont werden soll, benötigt Android optional den Nutzungszugriff.</string>
+    <string name="usage_stats_open_settings">Nutzungszugriff öffnen</string>
+
+    <!-- Diagnose-Selbsttest (Runde 2) -->
+    <string name="diag_selftest_title">Cross-Profile-Selbsttest</string>
+    <string name="diag_ampel_green">Grün · Dateiauswahl &amp; Teilen in beide Richtungen bereit</string>
+    <string name="diag_ampel_amber">Gelb · Teilweise aktiv oder Arbeitsprofil nicht erreichbar</string>
+    <string name="diag_ampel_red">Rot · Kein Cross-Profile-Forwarder erkannt</string>
+    <string name="diag_probe_ok">Forwarder aktiv</string>
+    <string name="diag_probe_missing">Fehlt</string>
+    <string name="diag_work_unreachable">Arbeitsprofil-Dienst derzeit nicht verbunden oder pausiert.</string>
+    <string name="diag_reapply_policies">Policies neu anwenden</string>
+    <string name="diag_filter_status_title">Intent-Filter-Status (Arbeit)</string>
+    <string name="diag_filter_active">Aktiv</string>
+    <string name="diag_filter_failed">Fehlgeschlagen</string>
+
+    <!-- IPC Sicherheit & Neu koppeln -->
+    <string name="ipc_repair_menu_title">IPC-Schlüssel neu koppeln</string>
+    <string name="ipc_repair_personal_dialog_title">Profile neu koppeln (Privat)</string>
+    <string name="ipc_repair_personal_dialog_body">Neuer 256-Bit-Schlüssel wird im Android Keystore gespeichert. Vergleiche diesen Prüfcode im anschließenden Dialog des Arbeitsprofils:\n\n%1$s</string>
+    <string name="ipc_repair_work_dialog_title">Kopplung im Arbeitsprofil bestätigen</string>
+    <string name="ipc_repair_work_dialog_body">Nur bestätigen, wenn dieser Prüfcode exakt mit dem privaten Profil übereinstimmt:\n\n%1$s</string>
+    <string name="ipc_repair_confirm_button">Bestätigen</string>
+    <string name="ipc_repair_success">IPC-Schlüssel in beiden Profilen sicher gekoppelt ✓</string>
+    <string name="ipc_repair_cancelled">Kopplung abgebrochen – bisherige Schlüssel unverändert.</string>
+    <string name="ipc_repair_work_missing">Arbeitsprofil derzeit nicht erreichbar.</string>
+
+    <!-- Kontakte-Sync (Privat <-> Arbeit) -->
+    <string name="contacts_sync_title">Kontakte-Sync</string>
+    <string name="contacts_p2w_title">Privat → Arbeit (lokales Konto „Landian“)</string>
+    <string name="contacts_p2w_desc">Spiegelt private Kontakte offline über die Bridge in ein lokales Konto „Landian“ im Arbeitsprofil – damit WhatsApp &amp; Telefon im Arbeitsprofil Namen anzeigen. Änderungen und Löschungen werden übernommen.</string>
+    <string name="contacts_mode_off">Aus</string>
+    <string name="contacts_mode_onetime">Einmalig</string>
+    <string name="contacts_mode_auto">Automatisch</string>
+    <string name="contacts_perm_granted">Kontakte-Leserecht (Privat) erteilt</string>
+    <string name="contacts_perm_missing">Kontakte-Leserecht (Privat) erforderlich</string>
+    <string name="contacts_perm_grant_btn">Erlauben</string>
+    <string name="contacts_sync_now">Jetzt synchronisieren</string>
+    <string name="contacts_sync_result_fmt">+%1$d neu · ~%2$d aktualisiert · -%3$d gelöscht · %4$d unverändert</string>
+    <string name="contacts_last_sync">Letzter Sync: %1$s</string>
+    <string name="contacts_labels_title">Label-Filter (optional)</string>
+    <string name="contacts_labels_desc">Ohne Auswahl werden alle privaten Kontakte gespiegelt; ansonsten nur ausgewählte Gruppen.</string>
+    <string name="contacts_labels_all">Alle Kontakte</string>
+    <string name="contacts_w2p_title">Arbeit → Privat (Android-Systemschalter)</string>
+    <string name="contacts_w2p_desc">Android steuert die Sichtbarkeit von Arbeitskontakten im privaten Profil zusätzlich über den Systemschalter unter Einstellungen → Arbeitsprofil → Kontaktsuche.</string>
+    <string name="contacts_open_work_settings">Arbeitsprofil-Einstellungen öffnen</string>
+    <string name="diag_contacts_policy_status">Kontaktsuche: %1$s · Anrufer-ID: %2$s</string>
+
+    <!-- Startscreen Feinschliff -->
+    <string name="bridge_open_warning_short">Arbeits-Apps können im Modus „Offen“ über Teilen und Zwischenablage auf private Daten zugreifen.</string>
+    <string name="common_more">Mehr</string>
+    <string name="common_less">Weniger</string>
+    <string name="home_transfers_count_short">%1$d Transfers</string>
+    <string name="home_transfer_ready_short">Bereit</string>
+    <string name="home_messenger_short">Schnell-Setup</string>
+    <string name="home_rules_count_short">%1$d/8 Filter</string>
+    <string name="home_pill_clipboard">Ablage</string>
+    <string name="home_pill_contacts">Kontakte</string>
+    <string name="home_pill_sealed_telemetry">0/8 Filter · Alle Kanäle gesperrt</string>
 </resources>

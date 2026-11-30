@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Landian</string>
+    <string name="app_tagline">蓝点 · Pikë blu midis Privat &amp; Punë</string>
+
+    <!-- Profilet -->
+    <string name="profile_personal">Privat</string>
+    <string name="profile_work">Punë</string>
+    <string name="profile_active">Aktiv</string>
+    <string name="profile_paused">Në pauzë</string>
+    <string name="profile_not_setup">I pakonfiguruar</string>
+
+    <!-- Device Admin & Provisioning -->
+    <string name="device_admin_label">Menaxhimi i profilit Landian</string>
+    <string name="device_admin_desc">Menaxhon profilin e punës “Punë” dhe urën dydrejtimëshe me “Privat”.</string>
+    <string name="provision_finished">Profili i punës Landian është gati.</string>
+    <string name="finish_provision_title">Përfundo konfigurimin e Landian</string>
+    <string name="finish_provision_desc">Prek për të zbatuar politikat e profilit dhe rregullat e Urës.</string>
+
+    <!-- Navigimi -->
+    <string name="nav_home">Ura</string>
+    <string name="nav_apps">Aplikacione</string>
+    <string name="nav_transfer">Transferim</string>
+    <string name="nav_settings">Cilësimet</string>
+
+    <!-- Gjendjet e Urës & Profilet -->
+    <string name="bridge_preset_open">Hapur</string>
+    <string name="bridge_preset_files_only">Vetëm skedarë</string>
+    <string name="bridge_preset_isolated">I izoluar</string>
+    <string name="bridge_status_flowing">Rrjedhshëm · Ndarja dydrejtimëshe aktive</string>
+    <string name="bridge_status_dripping">Pika-pika · Vetëm skedarë dhe dokumente</string>
+    <string name="bridge_status_sealed">Mbyllur · Profilet plotësisht të ndara</string>
+    <string name="bridge_open_warning_title">Modaliteti “Hapur” heq izolimin</string>
+    <string name="bridge_open_warning_body">Aplikacionet në Privat dhe Punë mund të shkëmbejnë lirisht skedarë, media, clipboard dhe dokumente në të dyja drejtimet. Zgjidh “Vetëm skedarë” ose “I izoluar” për ndarje më të rreptë.</string>
+    <string name="bridge_settings_title">Cilësimet e Urës</string>
+    <string name="bridge_intent_rules">Rregullat Cross-Profile Intent</string>
+    <string name="bridge_rule_send">Ndaj një element (ACTION_SEND)</string>
+    <string name="bridge_rule_send_multiple">Ndaj shumë elemente (ACTION_SEND_MULTIPLE)</string>
+    <string name="bridge_rule_view">Hap skedarë dhe lidhje (ACTION_VIEW)</string>
+    <string name="bridge_rule_get_content">Zgjidh përmbajtje (ACTION_GET_CONTENT)</string>
+    <string name="bridge_rule_open_document">Hap dokumente (ACTION_OPEN_DOCUMENT)</string>
+    <string name="bridge_rule_pick">Zgjidh media (ACTION_PICK)</string>
+    <string name="bridge_rule_create_document">Ruaj dokumente (ACTION_CREATE_DOCUMENT)</string>
+    <string name="bridge_rule_image_capture">Foto me kamerë (IMAGE_CAPTURE)</string>
+    <string name="bridge_copy_paste">Kopjim/Ngjitje midis profileve</string>
+    <string name="bridge_contacts_search">Kontaktet të dukshme midis profileve</string>
+    <string name="bridge_caller_id">ID e thirrësit e dukshme midis profileve</string>
+    <string name="bridge_cross_profile_packages">Paketat Cross-Profile (Android 11+)</string>
+    <string name="bridge_apply_now">Zbato politikat</string>
+
+    <!-- Veprime të shpejta -->
+    <string name="home_quick_actions">Veprime të shpejta</string>
+    <string name="action_pause_work">Pauzo Punën</string>
+    <string name="action_resume_work">Rifillo Punën</string>
+    <string name="action_freeze_all">Ngrij të gjitha</string>
+    <string name="action_messenger_pack">Paketa Messenger</string>
+    <string name="action_global_search">Kërko aplikacione &amp; skedarë</string>
+    <string name="action_panic_title">Butoni i Panikut</string>
+    <string name="action_panic_desc">Mbyll menjëherë të gjitha rregullat e Urës dhe pauzo profilin e punës.</string>
+    <string name="action_panic_confirm">Blloko tani</string>
+    <string name="panic_executed">Modaliteti i panikut aktiv: Ura u mbyll dhe Puna u pauzua.</string>
+
+    <!-- Aplikacionet & Messenger -->
+    <string name="apps_search_hint">Filtro aplikacionet…</string>
+    <string name="apps_show_system">Shfaq aplikacionet e sistemit</string>
+    <string name="apps_clone_to_work">Klono në Punë</string>
+    <string name="apps_uninstall">Çinstalo</string>
+    <string name="apps_freeze">Ngrij</string>
+    <string name="apps_unfreeze">Shkrij</string>
+    <string name="apps_unfreeze_launch">Shkrij dhe hap</string>
+    <string name="apps_auto_freeze">Ngrirje automatike në kyçje</string>
+    <string name="apps_create_shortcut">Shkurtore Landian</string>
+    <string name="apps_rename_clone">Riemërto në Landian</string>
+    <string name="apps_frozen_badge">E ngrirë</string>
+    <string name="apps_update_note">Aplikacionet e klonuara ndajnë APK-në me profilin Privat dhe marrin përditësime automatikisht. Aplikacionet e instaluara vetëm në Punë përditësohen veçmas.</string>
+    <string name="messenger_pack_title">Paketa Messenger</string>
+    <string name="messenger_pack_subtitle">Klono WhatsApp, WhatsApp Business, Telegram dhe Signal në Punë me një prekje.</string>
+    <string name="messenger_pack_hint">Shënim: Instanca e dytë kërkon numrin e vet të telefonit ose lidhet përmes “Si pajisje e lidhur”.</string>
+    <string name="messenger_clone_all">Klono të gjitha të instaluarat</string>
+    <string name="messenger_already_in_work">Në Punë</string>
+    <string name="messenger_not_installed">Nuk është instaluar në Privat</string>
+
+    <!-- Transfer / File Shuttle 2.0 -->
+    <string name="transfer_title">Transferim</string>
+    <string name="transfer_copy">Kopjo</string>
+    <string name="transfer_move">Zhvendos</string>
+    <string name="transfer_select_mode">Përzgjedhje e shumëfishtë</string>
+    <string name="transfer_sync_folder">Dosja Landian (Download/Landian)</string>
+    <string name="transfer_sync_folder_desc">Sinkronizon automatikisht skedarët në Download/Landian në të dyja profilet.</string>
+    <string name="transfer_auto_mirror_screenshots">Pasqyro automatikisht pamjet e ekranit</string>
+    <string name="transfer_auto_mirror_camera">Pasqyro automatikisht fotot e kamerës</string>
+    <string name="transfer_direction_p_to_w">Privat → Punë</string>
+    <string name="transfer_direction_w_to_p">Punë → Privat</string>
+    <string name="transfer_direction_both">Të dyja drejtimet</string>
+    <string name="transfer_clipboard_sync">Sinkronizo Clipboard</string>
+    <string name="transfer_clipboard_text_only">Vetëm tekst</string>
+    <string name="transfer_history">Historiku i transferimeve</string>
+    <string name="transfer_resend">Ridërgo</string>
+    <string name="transfer_open">Hap</string>
+    <string name="transfer_share">Ndaj</string>
+    <string name="transfer_empty_dir">Dosja është bosh</string>
+    <string name="transfer_empty_history">Ende pa transferime</string>
+    <string name="share_to_other_profile">Dërgo në profilin tjetër</string>
+    <string name="transfer_incoming_title">Skedar i marrë përmes Landian</string>
+    <string name="transfer_incoming_body">%1$s u ruajt në Download/Landian</string>
+
+    <!-- Cilësimet, Orari, Siguria, Prodhuesi, Diagnostika, Rreth -->
+    <string name="settings_appearance">Pamja</string>
+    <string name="settings_theme_dark">Errët (Midnight Blue)</string>
+    <string name="settings_theme_light">Çelur</string>
+    <string name="settings_theme_system">Sistemi</string>
+    <string name="settings_dynamic_color">Ngjyra dinamike (Material You)</string>
+    <string name="settings_language">Gjuha</string>
+    <string name="settings_autofreeze">Auto-Freeze &amp; File Shuttle</string>
+    <string name="settings_autofreeze_enable">Shërbimi Auto-Freeze</string>
+    <string name="settings_autofreeze_skip_fg">Mos ngrij aplikacionin aktiv</string>
+    <string name="settings_autofreeze_delay">Vonesa para ngrirjes (sekonda)</string>
+    <string name="settings_file_shuttle_provider">Cross-Profile DocumentsProvider</string>
+    <string name="settings_work_schedule">Orari i Punës</string>
+    <string name="settings_work_schedule_desc">Pauzo Punën ose ngrij aplikacionet jashtë orarit të caktuar, me përjashtime për aplikacion.</string>
+    <string name="settings_work_schedule_note">Android lejon pauzimin e drejtpërdrejtë të profilit të punës vetëm kur lejohet për Profile Owner; ndryshe Landian ngrin automatikisht të gjitha aplikacionet pa përjashtim.</string>
+    <string name="settings_security">Siguria</string>
+    <string name="settings_biometric_app">Kyçje biometrike për Landian</string>
+    <string name="settings_biometric_transfer">Kyçje biometrike për Transferim</string>
+    <string name="settings_backup_export">Eksporto cilësimet (JSON)</string>
+    <string name="settings_backup_import">Importo cilësimet (JSON)</string>
+    <string name="settings_oem_check">Kontrolli i prodhuesit &amp; baterisë</string>
+    <string name="settings_diagnostics">Diagnostika e politikave</string>
+    <string name="settings_crash_log">Regjistri lokal i gabimeve</string>
+    <string name="settings_crash_share">Ndaj regjistrin</string>
+    <string name="settings_crash_clear">Pastro regjistrin</string>
+    <string name="settings_crash_empty">Asnjë gabim i regjistruar.</string>
+    <string name="settings_onboarding">Konfigurimi &amp; Migrimi nga Shelter</string>
+    <string name="settings_about">Rreth Landian</string>
+
+    <!-- Onboarding & Migrimi -->
+    <string name="onboarding_step1_title">Dy hapësira, një rrjedhë e pastër</string>
+    <string name="onboarding_step1_body">Landian krijon një profil pune Android (“Punë”) krahas “Privat” dhe hap një Urë dydrejtimëshe për skedarë, foto dhe mesazhe.</string>
+    <string name="onboarding_step2_title">Vetëm një profil pune për pajisje</string>
+    <string name="onboarding_step2_body">Android lejon vetëm një profil pune për pajisje. Nëse ke Shelter, eksporto listën e aplikacioneve më poshtë përpara se të fshish profilin e vjetër.</string>
+    <string name="onboarding_migration_title">Asistenti i Migrimit nga Shelter</string>
+    <string name="onboarding_migration_export">Eksporto listën e aplikacioneve</string>
+    <string name="onboarding_migration_reclone">Riklono automatikisht aplikacionet</string>
+    <string name="onboarding_migration_remove_old">Hap cilësimet e profilit të punës</string>
+    <string name="onboarding_provision_now">Krijo profilin e punës Landian</string>
+    <string name="onboarding_next">Vazhdo</string>
+    <string name="onboarding_done">Hap Landian</string>
+
+    <!-- Kontrolli OEM -->
+    <string name="oem_battery_ok">Optimizimi i baterisë është çaktivizuar</string>
+    <string name="oem_battery_restricted">Optimizimi i baterisë është aktiv (mund të ndalojë Auto-Freeze ose Sync)</string>
+    <string name="oem_open_battery_settings">Çaktivizo optimizimin e baterisë</string>
+    <string name="oem_open_autostart">Hap cilësimet e prodhuesit</string>
+
+    <!-- Rreth & Kredite -->
+    <string name="about_license_title">Licenca: GNU GPLv3</string>
+    <string name="about_credits_title">Kredite &amp; Origjina</string>
+    <string name="about_credits_body">Landian (蓝点) është një fork i Shelter nga Peter Cai (PeterCxy), nën licencën GNU GPLv3.\nDepot origjinale:\n• https://github.com/PeterCxy/Shelter\n• https://git.angry.im/PeterCxy/Shelter</string>
+    <string name="about_badge_note_title">Shënim për simbolin blu Landian</string>
+    <string name="about_badge_note_body">Simboli i valixhes së sistemit nga launcher-i në ikonat e profilit të punës nuk mund të zëvendësohet nga një aplikacion Profile Owner. Simboli blu Landian (#00A8E1) shfaqet në të gjitha shkurtoret e krijuara nga Landian, në listën e aplikacioneve, në historikun e transferimeve dhe si ikonë monokrome në njoftime.</string>
+    <string name="about_privacy_note">100% offline: pa leje rrjeti, pa telemetri, pa gjurmues.</string>
+
+    <!-- Njoftimet, Tiles, Widget -->
+    <string name="service_title">Ura Landian aktive</string>
+    <string name="service_desc">Mban lidhjen dydrejtimëshe midis Privat dhe Punë.</string>
+    <string name="service_auto_freeze_title">Landian Auto-Freeze</string>
+    <string name="service_auto_freeze_desc">Ngrin aplikacionet e hapura të punës pas kyçjes së ekranit.</string>
+    <string name="service_auto_freeze_now">Ngrij tani</string>
+    <string name="service_sync_title">Landian Sinkronizimi i Dosjes &amp; Medias</string>
+    <string name="service_sync_desc">Monitoron Download/Landian dhe rregullat aktive të pasqyrimit.</string>
+    <string name="freeze_all_success">Lista Auto-Freeze u ngri.</string>
+    <string name="launch_app_fail">Nuk mund të hapet %1$s</string>
+    <string name="shortcut_created">Shkurtorja Landian u krijua.</string>
+    <string name="unsupported_launcher">Ky launcher nuk mbështet shkurtore të fiksuara.</string>
+    <string name="tile_bridge_label">Ura on/off</string>
+    <string name="tile_pause_work_label">Pauzo Punën</string>
+    <string name="tile_send_last_file_label">Dërgo skedarin e fundit</string>
+    <string name="widget_title">Landian Bridge</string>
+    <string name="widget_description">Shfaq gjendjen e Urës, pauzon Punën dhe hap Transferimin e shpejtë.</string>
+    <string name="biometric_prompt_title">Zhblloko Landian</string>
+    <string name="biometric_prompt_subtitle">Vërtetohu për qasje në profile ose transferime</string>
+    <string name="common_cancel">Anulo</string>
+    <string name="common_save">Ruaj</string>
+    <string name="common_close">Mbyll</string>
+    <string name="common_retry">Provo përsëri</string>
+
+    <!-- Arsyetimi opsional i Usage Stats (Auto-Freeze) -->
+    <string name="usage_stats_rationale_title">Qasja e përdorimit (opsionale)</string>
+    <string name="usage_stats_rationale_body">Auto-Freeze funksionon edhe pa këtë leje. Android e kërkon qasjen opsionale të përdorimit vetëm kur dëshiron të mos ngrihet aplikacioni aktiv në plan të parë gjatë kyçjes së ekranit.</string>
+    <string name="usage_stats_open_settings">Hap qasjen e përdorimit</string>
+
+    <!-- Vetë-testi i diagnostikës (Raundi 2) -->
+    <string name="diag_selftest_title">Vetë-testi Cross-Profile</string>
+    <string name="diag_ampel_green">Gjelbër · Zgjedhja e skedarëve dhe ndarja aktive në të dy drejtimet</string>
+    <string name="diag_ampel_amber">Verdhë · Pjesërisht aktive ose profili i punës i paarritshëm</string>
+    <string name="diag_ampel_red">Kuqe · Nuk u gjet asnjë përcjellës Cross-Profile</string>
+    <string name="diag_probe_ok">Përcjellësi OK</string>
+    <string name="diag_probe_missing">Mungon</string>
+    <string name="diag_work_unreachable">Shërbimi i profilit të punës aktualisht nuk është i lidhur ose është në pauzë.</string>
+    <string name="diag_reapply_policies">Rizbato politikat</string>
+    <string name="diag_filter_status_title">Gjendja e filtrave Intent (Punë)</string>
+    <string name="diag_filter_active">Aktiv</string>
+    <string name="diag_filter_failed">Dështoi</string>
+
+    <!-- Siguria IPC & Ri-çiftimi -->
+    <string name="ipc_repair_menu_title">Ri-çifto çelësin IPC</string>
+    <string name="ipc_repair_personal_dialog_title">Ri-çifto profilet (Privat)</string>
+    <string name="ipc_repair_personal_dialog_body">Një çelës i ri 256-bit do të ruhet në Android Keystore. Krahaso këtë kod verifikimi në dialogun e profilit të punës:\n\n%1$s</string>
+    <string name="ipc_repair_work_dialog_title">Konfirmo çiftimin në profilin e punës</string>
+    <string name="ipc_repair_work_dialog_body">Konfirmo vetëm nëse ky kod përputhet me profilin privat:\n\n%1$s</string>
+    <string name="ipc_repair_confirm_button">Konfirmo</string>
+    <string name="ipc_repair_success">Çelësi IPC u çiftua me siguri në të dy profilet ✓</string>
+    <string name="ipc_repair_cancelled">Ri-çiftimi u anulua – çelësat ekzistues mbeten të pandryshuar.</string>
+    <string name="ipc_repair_work_missing">Profili i punës aktualisht nuk është i arritshëm.</string>
+
+    <!-- Sinkronizimi i Kontakteve (Privat <-> Punë) -->
+    <string name="contacts_sync_title">Sinkronizimi i kontakteve</string>
+    <string name="contacts_p2w_title">Privat → Punë (llogari lokale “Landian”)</string>
+    <string name="contacts_p2w_desc">Pasqyron kontaktet private offline përmes Urës në një llogari lokale “Landian” në profilin e punës, që WhatsApp në punë t’i shfaqë me emra. Ndryshimet dhe fshirjet pasqyrohen.</string>
+    <string name="contacts_mode_off">Joaktiv</string>
+    <string name="contacts_mode_onetime">Një herë</string>
+    <string name="contacts_mode_auto">Automatik</string>
+    <string name="contacts_perm_granted">Leja e leximit të kontakteve (Privat) u dha</string>
+    <string name="contacts_perm_missing">Kërkohet leja e leximit të kontakteve (Privat)</string>
+    <string name="contacts_perm_grant_btn">Lejo</string>
+    <string name="contacts_sync_now">Sinkronizo tani</string>
+    <string name="contacts_sync_result_fmt">+%1$d të reja · ~%2$d të përditësuara · -%3$d të fshira · %4$d të pandryshuara</string>
+    <string name="contacts_last_sync">Sinkronizimi i fundit: %1$s</string>
+    <string name="contacts_labels_title">Filtri i etiketave (opsional)</string>
+    <string name="contacts_labels_desc">Pa zgjedhje pasqyrohen të gjitha kontaktet private; përndryshe vetëm grupet e zgjedhura.</string>
+    <string name="contacts_labels_all">Të gjitha kontaktet</string>
+    <string name="contacts_w2p_title">Punë → Privat (çelësi i sistemit Android)</string>
+    <string name="contacts_w2p_desc">Android kontrollon dukshmërinë e kontakteve të punës në profilin privat edhe përmes çelësit të sistemit te Cilësimet → Profili i punës → Kërkimi i kontakteve.</string>
+    <string name="contacts_open_work_settings">Hap cilësimet e profilit të punës</string>
+    <string name="diag_contacts_policy_status">Kërkimi i kontakteve: %1$s · ID e thirrësit: %2$s</string>
+
+    <!-- Përsosja e ekranit kryesor -->
+    <string name="bridge_open_warning_short">Në modalitetin „Hapur“, aplikacionet e punës mund të qasen te të dhënat private përmes ndarjes dhe kujtesës.</string>
+    <string name="common_more">Më shumë</string>
+    <string name="common_less">Më pak</string>
+    <string name="home_transfers_count_short">%1$d transferime</string>
+    <string name="home_transfer_ready_short">Gati</string>
+    <string name="home_messenger_short">Konfigurim i shpejtë</string>
+    <string name="home_rules_count_short">%1$d/8 filtra</string>
+    <string name="home_pill_clipboard">Kujtesa</string>
+    <string name="home_pill_contacts">Kontaktet</string>
+    <string name="home_pill_sealed_telemetry">0/8 filtra · Të gjitha kanalet e mbyllura</string>
+</resources>

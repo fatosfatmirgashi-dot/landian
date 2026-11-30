@@ -1,111 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:installLocation="internalOnly" >
+    android:installLocation="internalOnly">
 
-    <uses-feature android:name="android.software.device_admin" android:required="true"/>
-    <uses-feature android:name="android.software.managed_users" android:required="true"/>
+    <!-- Strictly offline / F-Droid compliant: explicitly strip any transitive network permissions -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
+    <uses-feature android:name="android.software.device_admin" android:required="true" />
+    <uses-feature android:name="android.software.managed_users" android:required="true" />
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
-    <uses-permission android:maxSdkVersion="25"
-        android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Scoped Storage + MediaStore + SAF: MANAGE_EXTERNAL_STORAGE intentionally removed -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- Optional: ONLY requested when user enables Auto-Freeze "Skip foreground app" -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
 
-    <!-- For querying apps on Android R and later -->
     <queries>
         <intent>
-            <action android:name="android.intent.action.MAIN"/>
+            <action android:name="android.intent.action.MAIN" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <package android:name="net.typeblog.shelter" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="org.thoughtcrime.securesms" />
     </queries>
 
     <application
-        android:name=".ShelterApplication"
+        android:name=".LandianApplication"
         android:allowBackup="false"
-        android:icon="@mipmap/ic_launcher_egg"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_egg_round"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/Theme.Landian"
+        tools:targetApi="36">
 
-        <!-- The main activity for UI -->
-        <activity android:name=".ui.MainActivity"
+        <!-- Main Jetpack Compose UI -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
             android:launchMode="singleTask"
-            android:exported="true">
+            android:theme="@style/Theme.Landian.Splash"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Setup Wizard -->
-        <activity android:name=".ui.SetupWizardActivity"
-            android:theme="@style/SuwThemeMaterial.Light"
-            android:launchMode="singleTask"
-            android:exported="false"/>
-
-        <!-- The Settings activity -->
-        <activity android:name=".ui.SettingsActivity"
-            android:label="@string/settings" />
-
-        <!-- An activity that wraps intents that cross the profile boundary -->
-        <!-- Needed because only cross-profile Activity intents are supported -->
-        <activity android:name=".ui.DummyActivity"
+        <!-- Share target: "Ins andere Profil senden" -> copies to Download/Landian in the other profile -->
+        <activity
+            android:name=".ui.ShareToOtherProfileActivity"
             android:excludeFromRecents="true"
-            android:launchMode="singleTask"
-            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
-            android:exported="true">
+            android:exported="true"
+            android:icon="@drawable/ic_landian_badge"
+            android:label="@string/share_to_other_profile"
+            android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
-                <action android:name="net.typeblog.shelter.action.FINALIZE_PROVISION" />
-                <action android:name="net.typeblog.shelter.action.START_SERVICE" />
-                <action android:name="net.typeblog.shelter.action.TRY_START_SERVICE" />
-                <action android:name="net.typeblog.shelter.action.INSTALL_PACKAGE" />
-                <action android:name="net.typeblog.shelter.action.UNINSTALL_PACKAGE" />
-                <action android:name="net.typeblog.shelter.action.UNFREEZE_AND_LAUNCH" />
-                <action android:name="net.typeblog.shelter.action.PUBLIC_UNFREEZE_AND_LAUNCH" />
-                <action android:name="net.typeblog.shelter.action.PUBLIC_FREEZE_ALL" />
-                <action android:name="net.typeblog.shelter.action.FREEZE_ALL_IN_LIST" />
-                <!-- We need two of these to avoid being prompted with an action chooser dialog -->
-                <!-- When the intent is actually already forwarded to work profile -->
-                <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE" />
-                <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE_2" />
-                <action android:name="net.typeblog.shelter.action.SYNCHRONIZE_PREFERENCE" />
-                <action android:name="net.typeblog.shelter.action.PACKAGEINSTALLER_CALLBACK" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Cross-profile IPC intent trampoline (HMAC-SHA256 authenticated) -->
+        <activity
+            android:name=".ui.CrossProfileProxyActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Landian.Translucent">
+            <intent-filter>
+                <action android:name="eu.reluxgroup.landian.action.FINALIZE_PROVISION" />
+                <action android:name="eu.reluxgroup.landian.action.START_SERVICE" />
+                <action android:name="eu.reluxgroup.landian.action.TRY_START_SERVICE" />
+                <action android:name="eu.reluxgroup.landian.action.INSTALL_PACKAGE" />
+                <action android:name="eu.reluxgroup.landian.action.UNINSTALL_PACKAGE" />
+                <action android:name="eu.reluxgroup.landian.action.UNFREEZE_AND_LAUNCH" />
+                <action android:name="eu.reluxgroup.landian.action.PUBLIC_UNFREEZE_AND_LAUNCH" />
+                <action android:name="eu.reluxgroup.landian.action.PUBLIC_FREEZE_ALL" />
+                <action android:name="eu.reluxgroup.landian.action.FREEZE_ALL_IN_LIST" />
+                <action android:name="eu.reluxgroup.landian.action.START_FILE_SHUTTLE" />
+                <action android:name="eu.reluxgroup.landian.action.START_FILE_SHUTTLE_2" />
+                <action android:name="eu.reluxgroup.landian.action.SYNCHRONIZE_POLICY" />
+                <action android:name="eu.reluxgroup.landian.action.DELIVER_SHARED_FILE" />
+                <action android:name="eu.reluxgroup.landian.action.PANIC_LOCKDOWN" />
+                <action android:name="eu.reluxgroup.landian.action.PACKAGEINSTALLER_CALLBACK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <!-- An activity to listen to ACTION_PROVISIONING_SUCCESSFUL for finalization -->
-        <!-- This replaces the functionality of ShelterDeviceAdminReceiver on Oreo and above -->
-        <activity android:name=".ui.FinalizeActivity"
+        <!-- Confirmed two-profile IPC re-pairing confirmation dialog in Work profile -->
+        <activity
+            android:name=".ui.ConfirmRepairActivity"
             android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.Landian.Translucent">
+            <intent-filter>
+                <action android:name="eu.reluxgroup.landian.action.REQUEST_REPAIR" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Provisioning finalization activity (Android 8+) -->
+        <activity
+            android:name=".ui.FinalizeProvisionActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
+            android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <!-- Implementation of the device policy controller -->
-        <receiver android:name=".receivers.ShelterDeviceAdminReceiver"
-            android:label="@string/device_admin_label"
+        <!-- Profile Owner / Device Policy Controller Receiver -->
+        <receiver
+            android:name=".receiver.LandianDeviceAdminReceiver"
             android:description="@string/device_admin_desc"
-            android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
-            <meta-data android:name="android.app.device_admin"
+            android:exported="true"
+            android:label="@string/device_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
                 android:resource="@xml/device_admin" />
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
@@ -114,62 +193,158 @@
             </intent-filter>
         </receiver>
 
-        <!-- A FileProvider that proxies opened Fd from the other profile -->
-        <provider
-            android:name="net.typeblog.shelter.util.FileProviderProxy"
-            android:authorities="net.typeblog.shelter.files"
-            android:grantUriPermissions="true"
+        <!-- Boot, package update & profile unlock receiver to restore Policies, WorkSchedule & Sync -->
+        <receiver
+            android:name=".receiver.BootScheduleReceiver"
             android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Glance Home-Screen Widget -->
+        <receiver
+            android:name=".widget.LandianGlanceWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/landian_widget_info" />
+        </receiver>
+
+        <!-- FileProviderProxy for APK installs, shared files, JSON exports, and crash logs -->
+        <provider
+            android:name=".provider.LandianFileProviderProxy"
+            android:authorities="eu.reluxgroup.landian.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- A DocumentsProvider that lists files in another profile -->
+        <!-- Bidirectional Cross-Profile DocumentsProvider (read + write in both profiles) -->
         <provider
-            android:name="net.typeblog.shelter.util.CrossProfileDocumentsProvider"
-            android:authorities="net.typeblog.shelter.documents"
-            android:grantUriPermissions="true"
-            android:permission="android.permission.MANAGE_DOCUMENTS"
+            android:name=".provider.CrossProfileDocumentsProvider"
+            android:authorities="eu.reluxgroup.landian.documents"
+            android:enabled="true"
             android:exported="true"
-            android:enabled="false">
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
             <intent-filter>
                 <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
             </intent-filter>
         </provider>
 
-        <!-- Core service running on both the main profile and the work profile -->
-        <!-- Actions like cloning / freezing apps will be performed by this service -->
-        <service android:name=".services.ShelterService"
-                android:exported="true"
-                android:foregroundServiceType="systemExempted"
-                android:permission="android.permission.BIND_DEVICE_ADMIN"/>
+        <!-- Disable default WorkManager initializer so HiltWorkerFactory runs -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
 
-        <!-- Service to forward file information between profiles -->
-        <service android:name=".services.FileShuttleService"
-                android:exported="true"
-                android:permission="android.permission.BIND_DEVICE_ADMIN" />
+        <!-- Core cross-profile management AIDL service -->
+        <service
+            android:name=".service.LandianProfileService"
+            android:exported="true"
+            android:foregroundServiceType="systemExempted"
+            android:permission="android.permission.BIND_DEVICE_ADMIN" />
 
-        <!-- A hack service to ensure every ShelterService is killed when App is removed -->
-        <!-- from recent tasks -->
-        <service android:name=".services.KillerService" />
+        <!-- Cross-profile file & clipboard AIDL service -->
+        <service
+            android:name=".service.FileShuttleService"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN" />
 
-        <!-- Service to freeze apps on screen lock -->
-        <service android:name=".services.FreezeService"
+        <!-- Auto-Freeze foreground service (screen-off freezing) -->
+        <service
+            android:name=".service.AutoFreezeService"
+            android:exported="false"
             android:foregroundServiceType="systemExempted" />
 
-        <!-- Payment stub service -->
-        <service android:name=".services.PaymentStubService"
-            android:exported="true"
-            android:enabled="false"
-            android:permission="android.permission.BIND_NFC_SERVICE">
+        <!-- Landian Folder Sync + Screenshot/Camera Auto-Mirror + Clipboard & Auto Contacts Sync -->
+        <service
+            android:name=".service.LandianSyncService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Local offline "Landian" AccountAuthenticator for Work-profile Contacts Mirror -->
+        <service
+            android:name=".service.contacts.LandianAccountAuthenticatorService"
+            android:exported="true">
             <intent-filter>
-                <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE"/>
+                <action android:name="android.accounts.AccountAuthenticator" />
             </intent-filter>
-            <meta-data android:name="android.nfc.cardemulation.host_apdu_service"
-                android:resource="@xml/payment_stub"/>
+            <meta-data
+                android:name="android.accounts.AccountAuthenticator"
+                android:resource="@xml/authenticator" />
         </service>
 
-    </application>
+        <!-- Local Contacts SyncAdapter binding "Landian" account to com.android.contacts -->
+        <service
+            android:name=".service.contacts.LandianContactsSyncService"
+            android:exported="true"
+            android:process=":sync">
+            <intent-filter>
+                <action android:name="android.content.SyncAdapter" />
+            </intent-filter>
+            <meta-data
+                android:name="android.content.SyncAdapter"
+                android:resource="@xml/sync_adapter" />
+        </service>
 
+        <!-- Quick Settings Tiles -->
+        <service
+            android:name=".service.tiles.BridgeToggleTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_landian"
+            android:label="@string/tile_bridge_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.tiles.PauseWorkTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_landian"
+            android:label="@string/tile_pause_work_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.tiles.SendLastFileTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_landian"
+            android:label="@string/tile_send_last_file_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- AppCompat per-app locale storage service for Android < 13 -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+    </application>
 </manifest>
