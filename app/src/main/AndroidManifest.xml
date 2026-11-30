@@ -110,6 +110,7 @@
             android:exported="true"
             android:icon="@drawable/ic_landian_badge"
             android:label="@string/share_to_other_profile"
+            android:taskAffinity=""
             android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -129,6 +130,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:launchMode="singleTop"
+            android:taskAffinity=""
             android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="eu.reluxgroup.landian.action.FINALIZE_PROVISION" />
@@ -155,6 +157,7 @@
             android:name=".ui.ConfirmRepairActivity"
             android:excludeFromRecents="true"
             android:exported="true"
+            android:taskAffinity=""
             android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="eu.reluxgroup.landian.action.REQUEST_REPAIR" />
@@ -169,6 +172,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:taskAffinity=""
             android:theme="@style/Theme.Landian.Translucent">
             <intent-filter>
                 <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />

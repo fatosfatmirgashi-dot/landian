@@ -154,6 +154,12 @@ class BridgePolicyManager @Inject constructor(
         runCatching { manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES) }
         runCatching { manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_UNINSTALL_APPS) }
         runCatching { manager.addUserRestriction(adminComponent, UserManager.ALLOW_PARENT_PROFILE_APP_LINKING) }
+        // Ensure Work profile is marked setup-complete so Work apps appear in Multitask / Recents
+        // (critical when profile was provisioned via ADB or third-party DPC migration).
+        runCatching {
+            @Suppress("DEPRECATION")
+            manager.setSecureSetting(adminComponent, "user_setup_complete", "1")
+        }
     }
 
     /**
@@ -571,6 +577,10 @@ class BridgePolicyManager @Inject constructor(
             "Read inside Work profile"
         }
 
+        val setupComplete = runCatching {
+            android.provider.Settings.Secure.getInt(context.contentResolver, "user_setup_complete", -1)
+        }.getOrDefault(-1)
+
         return buildString {
             appendLine("=== Landian Policy Diagnostics ===")
             appendLine("Device: ${oem.manufacturerDisplay} (${oem.vendor})")
@@ -578,6 +588,7 @@ class BridgePolicyManager @Inject constructor(
             appendLine("Is Profile Owner (this process): ${isProfileOwner()}")
             appendLine("Work Profile Present: ${hasAnyWorkProfile()}")
             appendLine("Work Profile Quiet Mode: ${isWorkProfileQuietModeEnabled()}")
+            appendLine("User Setup Complete (Multitask/Recents): ${setupComplete == 1} (raw=$setupComplete)")
             appendLine("Battery Optimization Ignored: ${oem.isBatteryOptimizationIgnored}")
             appendLine()
             appendLine("--- Bridge Preset & Visual State ---")
